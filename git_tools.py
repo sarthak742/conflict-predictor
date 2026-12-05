@@ -13,8 +13,10 @@ def clone_repo(repo):
     folder=f"work/{repo_name}"
     if os.path.exists(folder):
         run_git(["fetch"], cwd=folder)
+        run_git(["fetch", "origin" ,"+refs/pull/*/head:refs/remotes/origin/pr/*"],cwd=folder)
     else:
         run_git(["clone", url, folder])
+        run_git(["fetch", "origin" ,"+refs/pull/*/head:refs/remotes/origin/pr/*"],cwd=folder)
     return folder
 outputP = run_git(["--version"],cwd=None)
 print(outputP)
