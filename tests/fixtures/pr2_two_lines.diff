@@ -1,0 +1,9 @@
+diff --git a/shop/utils.py b/shop/utils.py
+index fc1e954..e3e93a6 100644
+--- a/shop/utils.py
++++ b/shop/utils.py
+@@ -1,2 +1,2 @@
+-def format_money(amount):
+-    x = f"₹{amount:.2f}"
++def format_money(amt):
++    x = f"₹{amt:.3f}"
