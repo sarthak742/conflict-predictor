@@ -30,6 +30,7 @@ def parse_hunks(diff_text):
                 final=(old_start, old_start+old_count-1)
             result[current_file].append(final) 
     return result       
-text = open("tests/fixtures/pr2_two_lines.diff", encoding="utf-8").read()
-print(parse_hunks(text))
-            
+
+if __name__ == "__main__":
+    text = open("tests/fixtures/pr2_two_lines.diff", encoding="utf-8").read()
+    print(parse_hunks(text))

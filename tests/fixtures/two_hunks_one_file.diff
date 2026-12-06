@@ -1,0 +1,12 @@
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -2 +2 @@
+-old
++new
+@@ -9,3 +9,3 @@
+-a
+-b
+-c
++x
++y
++z

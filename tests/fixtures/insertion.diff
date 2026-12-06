@@ -1,0 +1,5 @@
+--- a/shop/utils.py
++++ b/shop/utils.py
+@@ -5,0 +6,2 @@
++new line one
++new line two
