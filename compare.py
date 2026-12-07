@@ -17,4 +17,15 @@ def compare_pair(a,b):
                 if ranges_overlap(range_a, range_b):
                     clashes.append((file, range_a, range_b))
     return clashes
+
+def compare_all(hunks_by_pr):
+    pr_numbers = sorted(hunks_by_pr.keys())
+    result = []
+    for i in range(len(pr_numbers)):
+        for j in range(i + 1, len(pr_numbers)):
+            pr_a = pr_numbers[i]
+            pr_b = pr_numbers[j]
+            clashes = compare_pair(hunks_by_pr[pr_a], hunks_by_pr[pr_b])
+            result.append((pr_a, pr_b, clashes))
+    return result
                 
