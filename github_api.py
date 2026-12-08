@@ -1,6 +1,3 @@
-
-
-import os
 import requests
 
 def list_open_prs(repo, token):
