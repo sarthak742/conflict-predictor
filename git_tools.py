@@ -26,18 +26,18 @@ def get_diff(folder,pr_number,base_branch):
     return diff
 
 
+if __name__ == "__main__":
 
-    
-outputP = run_git(["--version"],cwd=None)
-print(outputP)
-outputC = run_git(["log", "--oneline"], cwd="C:/Users/Omin/projects/cp-practice")
-print(outputC)
-folderC = clone_repo("sarthak742/cp-practice")
-print(folderC)
+    outputP = run_git(["--version"],cwd=None)
+    print(outputP)
+    outputC = run_git(["log", "--oneline"], cwd="C:/Users/Omin/projects/cp-practice")
+    print(outputC)
+    folderC = clone_repo("sarthak742/cp-practice")
+    print(folderC)
 
-print(get_diff(folderC, 1, "main"))
-print(get_diff(folderC, 2, "main"))
-outputF = run_git(["blahblah"],cwd=None)
-print(outputF)
+    print(get_diff(folderC, 1, "main"))
+    print(get_diff(folderC, 2, "main"))
+    outputF = run_git(["blahblah"],cwd=None)
+    print(outputF)
 
 
