@@ -25,7 +25,16 @@ def get_diff(folder,pr_number,base_branch):
     diff=run_git(["diff","-U0", merge_base, name], cwd=folder)
     return diff
 
-
+def merge_check(folder, pr_a, pr_b):
+    name_a = f"origin/pr/{pr_a}"                
+    name_b = f"origin/pr/{pr_b}"
+    result = subprocess.run(["git", "merge-tree", "--write-tree", name_a, name_b],capture_output=True, text=True, encoding="utf-8", cwd=folder)                                             
+    if result.returncode == 0:                   
+        return False
+    elif result.returncode == 1 and "CONFLICT" in result.stdout:   
+        return True
+    else:                                        # anything else = git error (bad ref etc.)
+        raise RuntimeError(f"merge-tree {name_a} {name_b} failed: {result.stderr}")
 if __name__ == "__main__":
 
     outputP = run_git(["--version"],cwd=None)
@@ -39,5 +48,4 @@ if __name__ == "__main__":
     print(get_diff(folderC, 2, "main"))
     outputF = run_git(["blahblah"],cwd=None)
     print(outputF)
-
 
