@@ -10,7 +10,7 @@ def test_overlap_far_apart():
 def test_overlap_same_start():
     assert ranges_overlap((5,5),(5,9))==True
 def test_overlap_touching():
-    assert ranges_overlap((5, 5), (6, 6)) == False
+    assert ranges_overlap((5, 5), (6, 6)) == True
 def test_pair_one_clash():
     a = {"shop/utils.py": [(1, 2)]}
     b = {"shop/utils.py": [(2, 2)]}
@@ -55,4 +55,6 @@ def test_all_no_prs():
     hunks_by_pr = {}
     result = compare_all(hunks_by_pr)
     assert result == []
-    
+
+def test_overlap_one_line_gap():
+    assert ranges_overlap((5, 5), (7, 7)) == False

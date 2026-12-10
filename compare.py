@@ -4,7 +4,7 @@ def ranges_overlap(a, b):
     start_b = b[0]
     end_b = b[1]
 
-    if start_a <= end_b and start_b <= end_a:
+    if start_a <= end_b+1 and start_b <= end_a+1:
         return True
     return False
 
