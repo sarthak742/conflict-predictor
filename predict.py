@@ -9,17 +9,13 @@ from git_tools import clone_repo, get_diff,merge_check
 parser = argparse.ArgumentParser(description="Predict conflicts between open PRs.")
 parser.add_argument("repo", help="GitHub repo as owner/name, e.g. psf/requests")
 args = parser.parse_args()
-
 # 2. load the token from .env
 load_dotenv()
 token = os.getenv("GITHUB_TOKEN")
-
 # 3. list the open PRs
 prs = list_open_prs(args.repo, token)
-
 # 4. clone (or fetch) the repo
 folder = clone_repo(args.repo)
-
 hunks_by_pr = {}
 for pr in prs:
     try:
@@ -28,14 +24,10 @@ for pr in prs:
         hunks_by_pr[pr["number"]] = hunks
     except RuntimeError as e:
         print("Warning: Could not get diff for Pr",pr["number"],e)
-
-
-
 result=compare_all(hunks_by_pr)
 conflict_count=0
 agree_count=0
 git_checked=0
-
 for pr_a, pr_b, clashes in result:
     if clashes:
         conflict_count=conflict_count+1
@@ -53,12 +45,9 @@ for pr_a, pr_b, clashes in result:
         if git_says==tool_says:
             agree_count=agree_count+1
         else:
-            print("Disagreement between tool and git for PR", pr_a, "and PR", pr_b)
+            print("Disagreement between tool and git for PR", pr_a, "and PR", pr_b, "tool:", tool_says, "git:", git_says)
     except RuntimeError as e:
         print("Warning: Could not check merge for PR", pr_a, "and PR", pr_b, e)
-
-
-
 print("Total conflicts found:", conflict_count)
 print("Total PRs checked:", len(prs))
 print("Total PR pairs checked:", len(result))
