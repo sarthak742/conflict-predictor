@@ -49,7 +49,7 @@ python predict.py owner/repo
 Example on the practice repo:
 
 ```
-(.venv) PS C:\Users\Omin\projects\conflict-predictor> python predict.py sarthak742/cp-practice
+ python predict.py sarthak742/cp-practice
 Conflict between PR 1 and PR 2 in file shop/utils.py
   PR 1 hunk: (2, 2)
   PR 2 hunk: (1, 2)
