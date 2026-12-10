@@ -5,7 +5,7 @@ def ranges_overlap(a, b):
     end_b = b[1]
 
     if start_a <= end_b+1 and start_b <= end_a+1:
-        return True
+        return True     # neighbouring lines count as overlap: git conflicts on them (scenario H, D73)
     return False
 
 def compare_pair(a,b):
