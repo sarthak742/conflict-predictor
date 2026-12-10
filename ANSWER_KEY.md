@@ -16,3 +16,16 @@ parse_hunks for PR #3 → {"shop/inventory.py": [(1, 1)]}
 the 3 pairs and their verdicts: (1,2) conflict, (1,3) safe, (2,3) safe
 (1,3) and (2,3) are safe as 3 touches a different file itself
 git merge-tree should say safe or no conflict for (1,3) and (2,3)
+
+
+
+## Scenario H: neighbouring lines (D73)
+
+PR #4 (h1): shop/checkout.py line 5 → `subtotal += get_price(item)`
+PR #5 (h2): shop/checkout.py line 6 → add comment `# discount applied`
+
+Expected parse: PR #4 → {"shop/checkout.py": [(5, 5)]}, PR #5 → {"shop/checkout.py": [(6, 6)]}
+Tool (Layer 1) says: safe  (do (5,5) and (6,6) overlap?)
+Git (merge-tree) says: UNKNOWN (decided by running it)
+
+Other new pairs (1×4, 1×5, 2×4, 2×5, 3×4, 3×5): different files → tool: safe, git: should be clean
