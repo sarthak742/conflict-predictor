@@ -10,7 +10,7 @@ def test_overlap_far_apart():
 def test_overlap_same_start():
     assert ranges_overlap((5,5),(5,9))==True
 def test_overlap_touching():
-    assert ranges_overlap((5, 5), (6, 6)) == True
+    assert ranges_overlap((5, 5), (6, 6)) == True     # neighbouring lines count as overlap: git conflicts on them (scenario H, D73)
 def test_pair_one_clash():
     a = {"shop/utils.py": [(1, 2)]}
     b = {"shop/utils.py": [(2, 2)]}
