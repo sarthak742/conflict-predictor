@@ -1,0 +1,216 @@
+﻿Conflict between PR 127 and PR 145 in file examples/list.py
+  PR 127 hunk: (54, 54)
+  PR 145 hunk: (54, 54)
+Disagreement between tool and git for PR 127 and PR 145 tool: True git: False
+Conflict between PR 127 and PR 147 in file examples/pizza.py
+  PR 127 hunk: (109, 109)
+  PR 147 hunk: (109, 109)
+Disagreement between tool and git for PR 127 and PR 147 tool: True git: False
+Conflict between PR 127 and PR 157 in file examples/checkbox.py
+  PR 127 hunk: (68, 68)
+  PR 157 hunk: (68, 68)
+Conflict between PR 127 and PR 157 in file examples/confirm.py
+  PR 127 hunk: (28, 28)
+  PR 157 hunk: (28, 28)
+Conflict between PR 127 and PR 157 in file examples/expand.py
+  PR 127 hunk: (44, 44)
+  PR 157 hunk: (44, 44)
+Conflict between PR 127 and PR 157 in file examples/list.py
+  PR 127 hunk: (54, 54)
+  PR 157 hunk: (54, 54)
+Conflict between PR 127 and PR 157 in file examples/password.py
+  PR 127 hunk: (20, 20)
+  PR 157 hunk: (20, 20)
+Conflict between PR 127 and PR 157 in file examples/pizza.py
+  PR 127 hunk: (109, 109)
+  PR 157 hunk: (109, 109)
+Conflict between PR 127 and PR 157 in file examples/rawlist.py
+  PR 127 hunk: (35, 35)
+  PR 157 hunk: (35, 35)
+Conflict between PR 127 and PR 157 in file examples/when.py
+  PR 127 hunk: (44, 44)
+  PR 157 hunk: (44, 44)
+Disagreement between tool and git for PR 127 and PR 157 tool: True git: False
+Conflict between PR 127 and PR 162 in file examples/checkbox.py
+  PR 127 hunk: (68, 68)
+  PR 162 hunk: (68, 68)
+Conflict between PR 127 and PR 162 in file examples/confirm.py
+  PR 127 hunk: (28, 28)
+  PR 162 hunk: (28, 28)
+Conflict between PR 127 and PR 162 in file examples/editor.py
+  PR 127 hunk: (25, 25)
+  PR 162 hunk: (25, 25)
+Conflict between PR 127 and PR 162 in file examples/expand.py
+  PR 127 hunk: (44, 44)
+  PR 162 hunk: (44, 44)
+Conflict between PR 127 and PR 162 in file examples/hierarchical.py
+  PR 127 hunk: (70, 70)
+  PR 162 hunk: (70, 70)
+Conflict between PR 127 and PR 162 in file examples/list.py
+  PR 127 hunk: (54, 54)
+  PR 162 hunk: (54, 54)
+Conflict between PR 127 and PR 162 in file examples/password.py
+  PR 127 hunk: (20, 20)
+  PR 162 hunk: (20, 20)
+Conflict between PR 127 and PR 162 in file examples/pizza.py
+  PR 127 hunk: (109, 109)
+  PR 162 hunk: (109, 109)
+Conflict between PR 127 and PR 162 in file examples/rawlist.py
+  PR 127 hunk: (35, 35)
+  PR 162 hunk: (35, 35)
+Conflict between PR 127 and PR 162 in file examples/when.py
+  PR 127 hunk: (44, 44)
+  PR 162 hunk: (44, 44)
+Disagreement between tool and git for PR 127 and PR 162 tool: True git: False
+Conflict between PR 127 and PR 193 in file examples/checkbox.py
+  PR 127 hunk: (68, 68)
+  PR 193 hunk: (68, 68)
+Conflict between PR 127 and PR 193 in file examples/confirm.py
+  PR 127 hunk: (28, 28)
+  PR 193 hunk: (28, 28)
+Conflict between PR 127 and PR 193 in file examples/editor.py
+  PR 127 hunk: (25, 25)
+  PR 193 hunk: (25, 25)
+Conflict between PR 127 and PR 193 in file examples/expand.py
+  PR 127 hunk: (44, 44)
+  PR 193 hunk: (44, 44)
+Conflict between PR 127 and PR 193 in file examples/list.py
+  PR 127 hunk: (54, 54)
+  PR 193 hunk: (54, 54)
+Conflict between PR 127 and PR 193 in file examples/password.py
+  PR 127 hunk: (20, 20)
+  PR 193 hunk: (20, 20)
+Conflict between PR 127 and PR 193 in file examples/pizza.py
+  PR 127 hunk: (109, 109)
+  PR 193 hunk: (109, 109)
+Conflict between PR 127 and PR 193 in file examples/rawlist.py
+  PR 127 hunk: (35, 35)
+  PR 193 hunk: (35, 35)
+Conflict between PR 127 and PR 193 in file examples/when.py
+  PR 127 hunk: (44, 44)
+  PR 193 hunk: (44, 44)
+Disagreement between tool and git for PR 127 and PR 193 tool: True git: False
+Conflict between PR 144 and PR 195 in file README.rst
+  PR 144 hunk: (36, 38)
+  PR 195 hunk: (38, 40)
+Conflict between PR 144 and PR 195 in file README.rst
+  PR 144 hunk: (40, 40)
+  PR 195 hunk: (38, 40)
+Conflict between PR 145 and PR 157 in file examples/list.py
+  PR 145 hunk: (54, 54)
+  PR 157 hunk: (54, 54)
+Disagreement between tool and git for PR 145 and PR 157 tool: True git: False
+Conflict between PR 145 and PR 162 in file examples/list.py
+  PR 145 hunk: (54, 54)
+  PR 162 hunk: (54, 54)
+Disagreement between tool and git for PR 145 and PR 162 tool: True git: False
+Conflict between PR 145 and PR 193 in file examples/list.py
+  PR 145 hunk: (54, 54)
+  PR 193 hunk: (54, 54)
+Disagreement between tool and git for PR 145 and PR 193 tool: True git: False
+Conflict between PR 147 and PR 157 in file examples/pizza.py
+  PR 147 hunk: (109, 109)
+  PR 157 hunk: (109, 109)
+Disagreement between tool and git for PR 147 and PR 157 tool: True git: False
+Conflict between PR 147 and PR 162 in file examples/pizza.py
+  PR 147 hunk: (109, 109)
+  PR 162 hunk: (109, 109)
+Disagreement between tool and git for PR 147 and PR 162 tool: True git: False
+Conflict between PR 147 and PR 193 in file examples/pizza.py
+  PR 147 hunk: (109, 109)
+  PR 193 hunk: (109, 109)
+Disagreement between tool and git for PR 147 and PR 193 tool: True git: False
+Conflict between PR 157 and PR 162 in file examples/checkbox.py
+  PR 157 hunk: (68, 68)
+  PR 162 hunk: (68, 68)
+Conflict between PR 157 and PR 162 in file examples/confirm.py
+  PR 157 hunk: (28, 28)
+  PR 162 hunk: (28, 28)
+Conflict between PR 157 and PR 162 in file examples/expand.py
+  PR 157 hunk: (44, 44)
+  PR 162 hunk: (44, 44)
+Conflict between PR 157 and PR 162 in file examples/input.py
+  PR 157 hunk: (47, 47)
+  PR 162 hunk: (47, 47)
+Conflict between PR 157 and PR 162 in file examples/list.py
+  PR 157 hunk: (54, 54)
+  PR 162 hunk: (54, 54)
+Conflict between PR 157 and PR 162 in file examples/password.py
+  PR 157 hunk: (20, 20)
+  PR 162 hunk: (20, 20)
+Conflict between PR 157 and PR 162 in file examples/pizza.py
+  PR 157 hunk: (109, 109)
+  PR 162 hunk: (109, 109)
+Conflict between PR 157 and PR 162 in file examples/rawlist.py
+  PR 157 hunk: (35, 35)
+  PR 162 hunk: (35, 35)
+Conflict between PR 157 and PR 162 in file examples/when.py
+  PR 157 hunk: (44, 44)
+  PR 162 hunk: (44, 44)
+Disagreement between tool and git for PR 157 and PR 162 tool: True git: False
+Conflict between PR 157 and PR 193 in file examples/checkbox.py
+  PR 157 hunk: (68, 68)
+  PR 193 hunk: (68, 68)
+Conflict between PR 157 and PR 193 in file examples/confirm.py
+  PR 157 hunk: (28, 28)
+  PR 193 hunk: (28, 28)
+Conflict between PR 157 and PR 193 in file examples/expand.py
+  PR 157 hunk: (44, 44)
+  PR 193 hunk: (44, 44)
+Conflict between PR 157 and PR 193 in file examples/input.py
+  PR 157 hunk: (47, 47)
+  PR 193 hunk: (47, 47)
+Conflict between PR 157 and PR 193 in file examples/list.py
+  PR 157 hunk: (54, 54)
+  PR 193 hunk: (54, 54)
+Conflict between PR 157 and PR 193 in file examples/password.py
+  PR 157 hunk: (20, 20)
+  PR 193 hunk: (20, 20)
+Conflict between PR 157 and PR 193 in file examples/pizza.py
+  PR 157 hunk: (109, 109)
+  PR 193 hunk: (109, 109)
+Conflict between PR 157 and PR 193 in file examples/rawlist.py
+  PR 157 hunk: (35, 35)
+  PR 193 hunk: (35, 35)
+Conflict between PR 157 and PR 193 in file examples/when.py
+  PR 157 hunk: (44, 44)
+  PR 193 hunk: (44, 44)
+Disagreement between tool and git for PR 157 and PR 193 tool: True git: False
+Conflict between PR 162 and PR 193 in file examples/checkbox.py
+  PR 162 hunk: (68, 68)
+  PR 193 hunk: (68, 68)
+Conflict between PR 162 and PR 193 in file examples/confirm.py
+  PR 162 hunk: (28, 28)
+  PR 193 hunk: (28, 28)
+Conflict between PR 162 and PR 193 in file examples/editor.py
+  PR 162 hunk: (25, 25)
+  PR 193 hunk: (25, 25)
+Conflict between PR 162 and PR 193 in file examples/expand.py
+  PR 162 hunk: (44, 44)
+  PR 193 hunk: (44, 44)
+Conflict between PR 162 and PR 193 in file examples/input.py
+  PR 162 hunk: (47, 47)
+  PR 193 hunk: (47, 47)
+Conflict between PR 162 and PR 193 in file examples/list.py
+  PR 162 hunk: (54, 54)
+  PR 193 hunk: (54, 54)
+Conflict between PR 162 and PR 193 in file examples/password.py
+  PR 162 hunk: (20, 20)
+  PR 193 hunk: (20, 20)
+Conflict between PR 162 and PR 193 in file examples/pizza.py
+  PR 162 hunk: (109, 109)
+  PR 193 hunk: (109, 109)
+Conflict between PR 162 and PR 193 in file examples/rawlist.py
+  PR 162 hunk: (35, 35)
+  PR 193 hunk: (35, 35)
+Conflict between PR 162 and PR 193 in file examples/when.py
+  PR 162 hunk: (44, 44)
+  PR 193 hunk: (44, 44)
+Disagreement between tool and git for PR 162 and PR 193 tool: True git: False
+Conflict between PR 168 and PR 205 in file PyInquirer/prompts/checkbox.py
+  PR 168 hunk: (163, 163)
+  PR 205 hunk: (163, 163)
+Total conflicts found: 16
+Total PRs checked: 18
+Total PR pairs checked: 153
+Git agrees on 139 of 153 pairs

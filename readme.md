@@ -58,7 +58,28 @@ Total PRs checked: 3
 Total PR pairs checked: 3
 Git agrees on 3 of 3 pairs
 ```
+## Results: CITGuru/PyInquirer (Dec 10, 2026)
 
+Picked neutrally (Python, 2–30 open PRs, small, active), before looking at any PR's files.
+18 open PRs → 153 pairs. Each pair: tool's prediction vs a real dry-run merge (`git merge-tree`).
+
+| Tool vs git | Pairs |
+|---|---|
+| Both say conflict (correct catch) | 2 |
+| Both say clean (correct) | 137 |
+| Tool missed a real conflict | 0 |
+| False alarm: identical edit (both PRs make the same change; git merges it cleanly) | 14 |
+| False alarm: other reasons | 0 |
+| **Total** | **153** |
+
+The 14 false alarms were caused because 2 or more PRs made the same change. For example,
+PRs 127, 145, 147, 157, 162 and 193 all changed `prompt.prompt(...)` to `prompt(...)`,
+so several contributors found the same issue and raised a PR with the same fix.
+Git doesn't see them as conflicts because they merge perfectly. But when this project is
+used for agentic work, where credits must be used efficiently, 2 or more agents doing the
+same thing should be flagged and avoided.
+
+Instead of calling them conflicts, we can simply call them duplicate work.
 ## Current limits (Layer 1)
 
 - Only sees line overlap: two PRs that touch different lines but break each other's logic are not caught yet.
