@@ -1,6 +1,6 @@
 
-from compare import compare_all, compare_pair, ranges_overlap
-from parse_diff import parse_hunks
+from compare import compare_all, compare_pair, ranges_overlap,pair_verdict
+from parse_diff import parse_hunks, parse_new_lines
 def read_fixture(name):
     return open(f"tests/fixtures/{name}", encoding="utf-8").read()
 def test_overlap_shared_line():
@@ -58,3 +58,39 @@ def test_all_no_prs():
 
 def test_overlap_one_line_gap():
     assert ranges_overlap((5, 5), (7, 7)) == False
+
+def test_safe():
+    a = {"shop/utils.py": [(1, 2)]}
+    b = {"shop/utils.py": [(6, 7)]}
+    clashes = compare_pair(a, b)
+    text_a = {"shop/utils.py": {(1, 2): "line1\nline2\n"}}
+    text_b = {"shop/utils.py": {(6, 7): "line3\nline4\n"}}
+    assert pair_verdict(clashes, text_a, text_b) == "safe"
+def test_same_edit():
+    a = {"shop/utils.py": [(1, 2)]}
+    b = {"shop/utils.py": [(1, 2)]}
+    clashes = compare_pair(a, b)
+    text_a = {"shop/utils.py": {(1, 2): "line1\nline2\n"}}
+    text_b = {"shop/utils.py": {(1, 2): "line1\nline2\n"}}
+    assert pair_verdict(clashes, text_a, text_b) == "same edit"
+def test_conflict():
+    a = {"shop/utils.py": [(1, 2)]}
+    b = {"shop/utils.py": [(1, 2)]}
+    clashes = compare_pair(a, b)
+    text_a = {"shop/utils.py": {(1, 2): "line1\nline2\n"}}
+    text_b = {"shop/utils.py": {(1, 2): "line1\nline3\n"}}
+    assert pair_verdict(clashes, text_a, text_b) == "conflict"
+def test_2spots_1identical_1different():
+    a = {"shop/utils.py": [(1, 2), (5, 5)]}
+    b = {"shop/utils.py": [(1, 2), (5, 5)]}
+    clashes = compare_pair(a, b)
+    text_a = {"shop/utils.py": {(1, 2): "line1\nline2\n", (5, 5): "line5\n"}}
+    text_b = {"shop/utils.py": {(1, 2): "line1\nline2\n", (5, 5): "line6\n"}}
+    assert pair_verdict(clashes, text_a, text_b) == "conflict"
+def test_different_ranges():
+    a = {"shop/utils.py": [(5, 5)]}
+    b = {"shop/utils.py": [(5, 6)]}
+    clashes = compare_pair(a, b)
+    text_a = {"shop/utils.py": {(5, 5): "line5\n"}}
+    text_b = {"shop/utils.py": {(5, 6): "line5\n"}}
+    assert pair_verdict(clashes, text_a, text_b) == "conflict"
