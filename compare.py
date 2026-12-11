@@ -28,4 +28,11 @@ def compare_all(hunks_by_pr):
             clashes = compare_pair(hunks_by_pr[pr_a], hunks_by_pr[pr_b])
             result.append((pr_a, pr_b, clashes))
     return result
-                
+
+def pair_verdict(clashes,text_a,text_b):
+    if len(clashes) == 0:
+        return "safe"
+    for file, range_a, range_b in clashes:
+        if range_a != range_b or text_a[file][range_a] != text_b[file][range_b]:
+            return "conflict"
+    return "same edit"
