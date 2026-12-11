@@ -38,3 +38,11 @@ Tool says (unit test): safe
 Git (merge-tree) says: UNKNOWN (decided by running it)
 
 Git (merge-tree) says: CLEAN (ran Dec 11, 11:27, exit 0). Tool agrees → one unchanged line between edits is enough for git (D73 boundary confirmed).
+
+## Same-edit verdict (D71), written before the code, Dec 11
+cp-practice 1×2 (C): conflict (overlapping lines, different new text)
+cp-practice 4×5 (H): conflict (different lines 5 vs 6, so not the same edit)
+PyInquirer, 14 pairs among 127, 145, 147, 157, 162, 193: same edit
+PyInquirer 144×195: conflict
+PyInquirer 168×205: conflict
+Expected PyInquirer summary: 2 conflicts, 14 same edits, git agrees on all conflict/safe verdicts
