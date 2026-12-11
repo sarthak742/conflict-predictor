@@ -31,3 +31,8 @@ Git (merge-tree) says: UNKNOWN (decided by running it)
 Other new pairs (1×4, 1×5, 2×4, 2×5, 3×4, 3×5): different files → tool: safe, git: should be clean
 
 Git (merge-tree) says: CONFLICT (ran Dec 10, 15:37). Tool missed it → overlap rule must treat neighbouring lines as overlapping (D73).
+
+## Scenario H2 — one-line gap (local branches gap1, gap2; not PRs)
+gap1 edits shop/checkout.py line 5, gap2 edits line 7 (line 6 unchanged)
+Tool says (unit test): safe
+Git (merge-tree) says: UNKNOWN (decided by running it)
