@@ -36,3 +36,5 @@ Git (merge-tree) says: CONFLICT (ran Dec 10, 15:37). Tool missed it → overlap 
 gap1 edits shop/checkout.py line 5, gap2 edits line 7 (line 6 unchanged)
 Tool says (unit test): safe
 Git (merge-tree) says: UNKNOWN (decided by running it)
+
+Git (merge-tree) says: CLEAN (ran Dec 11, 11:27, exit 0). Tool agrees → one unchanged line between edits is enough for git (D73 boundary confirmed).
