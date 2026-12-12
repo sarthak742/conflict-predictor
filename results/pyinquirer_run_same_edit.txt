@@ -1,0 +1,80 @@
+﻿Same edit by PR 127 and PR 145 in file examples/list.py
+Same edit by PR 127 and PR 147 in file examples/pizza.py
+Same edit by PR 127 and PR 157 in file examples/checkbox.py
+Same edit by PR 127 and PR 157 in file examples/confirm.py
+Same edit by PR 127 and PR 157 in file examples/expand.py
+Same edit by PR 127 and PR 157 in file examples/list.py
+Same edit by PR 127 and PR 157 in file examples/password.py
+Same edit by PR 127 and PR 157 in file examples/pizza.py
+Same edit by PR 127 and PR 157 in file examples/rawlist.py
+Same edit by PR 127 and PR 157 in file examples/when.py
+Same edit by PR 127 and PR 162 in file examples/checkbox.py
+Same edit by PR 127 and PR 162 in file examples/confirm.py
+Same edit by PR 127 and PR 162 in file examples/editor.py
+Same edit by PR 127 and PR 162 in file examples/expand.py
+Same edit by PR 127 and PR 162 in file examples/hierarchical.py
+Same edit by PR 127 and PR 162 in file examples/list.py
+Same edit by PR 127 and PR 162 in file examples/password.py
+Same edit by PR 127 and PR 162 in file examples/pizza.py
+Same edit by PR 127 and PR 162 in file examples/rawlist.py
+Same edit by PR 127 and PR 162 in file examples/when.py
+Same edit by PR 127 and PR 193 in file examples/checkbox.py
+Same edit by PR 127 and PR 193 in file examples/confirm.py
+Same edit by PR 127 and PR 193 in file examples/editor.py
+Same edit by PR 127 and PR 193 in file examples/expand.py
+Same edit by PR 127 and PR 193 in file examples/list.py
+Same edit by PR 127 and PR 193 in file examples/password.py
+Same edit by PR 127 and PR 193 in file examples/pizza.py
+Same edit by PR 127 and PR 193 in file examples/rawlist.py
+Same edit by PR 127 and PR 193 in file examples/when.py
+Conflict between PR 144 and PR 195 in file README.rst
+  PR 144 hunk: (36, 38)
+  PR 195 hunk: (38, 40)
+Conflict between PR 144 and PR 195 in file README.rst
+  PR 144 hunk: (40, 40)
+  PR 195 hunk: (38, 40)
+Conflict between PR 144 and PR 195 in file README.rst
+  PR 144 hunk: (43, 43)
+  PR 195 hunk: (42, 42)
+Same edit by PR 145 and PR 157 in file examples/list.py
+Same edit by PR 145 and PR 162 in file examples/list.py
+Same edit by PR 145 and PR 193 in file examples/list.py
+Same edit by PR 147 and PR 157 in file examples/pizza.py
+Same edit by PR 147 and PR 162 in file examples/pizza.py
+Same edit by PR 147 and PR 193 in file examples/pizza.py
+Same edit by PR 157 and PR 162 in file examples/checkbox.py
+Same edit by PR 157 and PR 162 in file examples/confirm.py
+Same edit by PR 157 and PR 162 in file examples/expand.py
+Same edit by PR 157 and PR 162 in file examples/input.py
+Same edit by PR 157 and PR 162 in file examples/list.py
+Same edit by PR 157 and PR 162 in file examples/password.py
+Same edit by PR 157 and PR 162 in file examples/pizza.py
+Same edit by PR 157 and PR 162 in file examples/rawlist.py
+Same edit by PR 157 and PR 162 in file examples/when.py
+Same edit by PR 157 and PR 193 in file examples/checkbox.py
+Same edit by PR 157 and PR 193 in file examples/confirm.py
+Same edit by PR 157 and PR 193 in file examples/expand.py
+Same edit by PR 157 and PR 193 in file examples/input.py
+Same edit by PR 157 and PR 193 in file examples/list.py
+Same edit by PR 157 and PR 193 in file examples/password.py
+Same edit by PR 157 and PR 193 in file examples/pizza.py
+Same edit by PR 157 and PR 193 in file examples/rawlist.py
+Same edit by PR 157 and PR 193 in file examples/when.py
+Same edit by PR 162 and PR 193 in file examples/checkbox.py
+Same edit by PR 162 and PR 193 in file examples/confirm.py
+Same edit by PR 162 and PR 193 in file examples/editor.py
+Same edit by PR 162 and PR 193 in file examples/expand.py
+Same edit by PR 162 and PR 193 in file examples/input.py
+Same edit by PR 162 and PR 193 in file examples/list.py
+Same edit by PR 162 and PR 193 in file examples/password.py
+Same edit by PR 162 and PR 193 in file examples/pizza.py
+Same edit by PR 162 and PR 193 in file examples/rawlist.py
+Same edit by PR 162 and PR 193 in file examples/when.py
+Conflict between PR 168 and PR 205 in file PyInquirer/prompts/checkbox.py
+  PR 168 hunk: (163, 163)
+  PR 205 hunk: (163, 163)
+Total conflicts found: 2
+Total same edits found: 14
+Total PRs checked: 18
+Total PR pairs checked: 153
+Git agrees on 153 of 153 pairs

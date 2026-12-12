@@ -79,7 +79,17 @@ Git doesn't see them as conflicts because they merge perfectly. But when this pr
 used for agentic work, where credits must be used efficiently, 2 or more agents doing the
 same thing should be flagged and avoided.
 
-Instead of calling them conflicts, we can simply call them duplicate work.
+Instead of calling them conflicts, we can simply call them same-edit. ## done for 2nd run
+
+## Results, 2nd run: same-edit verdict (Dec 12, 2026)
+added a new same edit rule which doesnt flag 2 prs when they edit the same lines with same new text instead reports them as same edit
+
+results: 2 conflicts,14 same edits, 0 false alarms, git agrees on 153/153
+
+caveat: the verdict was built after seeing these results, so this repo doesn't prove accuracy. That comes from unseen data (the eval)
+
+Raw output: results/pyinquirer_run_same_edit.txt
+
 ## Current limits (Layer 1)
 
 - Only sees line overlap: two PRs that touch different lines but break each other's logic are not caught yet.
@@ -92,3 +102,5 @@ Instead of calling them conflicts, we can simply call them duplicate work.
 - Layer 2: flag PRs that change the same function.
 - Layer 3: flag when one PR changes something the other PR calls.
 - Then an honest evaluation against git merge-tree and other tools, reporting catches and false alarms.
+
+

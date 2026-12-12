@@ -70,6 +70,7 @@ def parse_new_lines(diff_text):
         elif diff_lines[i].startswith("+"):
             result[current_file][current_range] += diff_lines[i][1:]+ "\n"
     return result
+
 if __name__ == "__main__":
     text = open("tests/fixtures/pr2_two_lines.diff", encoding="utf-8").read()
     print(parse_hunks(text))
