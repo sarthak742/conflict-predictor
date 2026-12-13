@@ -45,6 +45,12 @@ def build_record(folder,pr):
     diff=run_git(["diff","-U0", merge_base, name], cwd=folder)
     head=run_git(["rev-parse", name], cwd=folder).strip()
     return{"id": pr["number"], "base_rev": merge_base, "diff": diff, "head": head}
+# file_at("work/cp-practice", "12e91a4", "shop/utils.py")
+# → 'def format_money(amount):\n    x = f"₹{amount:.2f}"\n    return x\n'
+def file_at(folder, rev, path):
+    text = run_git(["show", rev + ":" + path], cwd=folder)
+    return text
+
 if __name__ == "__main__":
 
     outputP = run_git(["--version"],cwd=None)
