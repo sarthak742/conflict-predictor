@@ -35,6 +35,16 @@ def merge_check(folder, pr_a, pr_b):
         return True
     else:                                        # anything else = git error (bad ref etc.)
         raise RuntimeError(f"merge-tree {name_a} {name_b} failed: {result.stderr}")
+
+# build_record("work/cp-practice", {"number": 1, "base": "main"})
+# → {"id": 1, "base_rev": "12e91a4...", "diff": "diff --git ...", "head": "0255b3f..."}
+def build_record(folder,pr):
+    name="origin/pr/"+str(pr["number"])
+    base_ref="origin/"+pr["base"]
+    merge_base=run_git(["merge-base", name, base_ref], cwd=folder).strip()
+    diff=run_git(["diff","-U0", merge_base, name], cwd=folder)
+    head=run_git(["rev-parse", name], cwd=folder).strip()
+    return{"id": pr["number"], "base_rev": merge_base, "diff": diff, "head": head}
 if __name__ == "__main__":
 
     outputP = run_git(["--version"],cwd=None)
@@ -48,4 +58,5 @@ if __name__ == "__main__":
     print(get_diff(folderC, 2, "main"))
     outputF = run_git(["blahblah"],cwd=None)
     print(outputF)
+
 
