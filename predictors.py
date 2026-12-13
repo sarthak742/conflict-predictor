@@ -1,7 +1,7 @@
 from parse_diff import parse_hunks, parse_new_lines
 from compare import compare_pair, pair_verdict
 
-# ______("work/cp-practice", record_1, record_2)
+# layer1("work/cp-practice", record_1, record_2)
 # → {"verdict": "conflict",
 #    "reasons": [{"layer": 1, "file": "shop/utils.py", "detail": ((2, 2), (1, 2))}]}
 def layer1(folder, record_a, record_b):

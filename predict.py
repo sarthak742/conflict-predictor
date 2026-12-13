@@ -2,11 +2,8 @@ import argparse
 import os
 from dotenv import load_dotenv
 from github_api import list_open_prs
-from parse_diff import parse_hunks
-from compare import compare_all
-from git_tools import clone_repo, get_diff,merge_check
-from parse_diff import parse_new_lines
-from compare import pair_verdict
+from git_tools import clone_repo,merge_check,build_record
+from predictors import layer1
 # 1. read the repo name from the command line (argparse, Concept 37)
 parser = argparse.ArgumentParser(description="Predict conflicts between open PRs.")
 parser.add_argument("repo", help="GitHub repo as owner/name, e.g. psf/requests")
@@ -18,34 +15,35 @@ token = os.getenv("GITHUB_TOKEN")
 prs = list_open_prs(args.repo, token)
 # 4. clone (or fetch) the repo
 folder = clone_repo(args.repo)
-hunks_by_pr = {}
-text_by_pr = {}
-for pr in prs:
+records_by_pr = {}
+for pr in prs:    
     try:
-        diff = get_diff(folder, pr["number"], pr["base"])
-        hunks = parse_hunks(diff)
-        hunks_by_pr[pr["number"]] = hunks
-        text_by_pr[pr["number"]]=parse_new_lines(diff)
+        records_by_pr[pr["number"]]=build_record(folder, pr)        
     except RuntimeError as e:
-        print("Warning: Could not get diff for Pr",pr["number"],e)
-result=compare_all(hunks_by_pr)
+        print("Warning: Could not get diff for Pr",pr["number"],e)    
+pr_numbers = sorted(records_by_pr.keys())
+pairs = []
+for i in range(len(pr_numbers)):
+    for j in range(i+1, len(pr_numbers)):
+        pairs.append((pr_numbers[i], pr_numbers[j]))
 conflict_count=0
 agree_count=0
 git_checked=0
 same_edit_count=0
-for pr_a, pr_b, clashes in result:
-    verdict = pair_verdict(clashes, text_by_pr[pr_a], text_by_pr[pr_b])
+for pr_a, pr_b in pairs:
+    answer = layer1(folder, records_by_pr[pr_a], records_by_pr[pr_b])
+    verdict = answer["verdict"]
 
     if verdict == "conflict":
         conflict_count=conflict_count+1
-        for file, range_a, range_b in clashes:
-            print("Conflict between PR", pr_a ,"and PR" ,pr_b, "in file", file)
-            print("  PR", pr_a, "hunk:", range_a)
-            print("  PR", pr_b, "hunk:", range_b)
+        for reason in answer["reasons"]:
+            print("Conflict between PR", pr_a, "and PR", pr_b, "in file", reason["file"])
+            print("  PR", pr_a, "hunk:", reason["detail"][0])
+            print("  PR", pr_b, "hunk:", reason["detail"][1])
     elif verdict == "same edit":
         same_edit_count=same_edit_count+1
-        for file, range_a, range_b in clashes:
-            print("Same edit by PR", pr_a, "and PR", pr_b, "in file", file)
+        for reason in answer["reasons"]:
+            print("Same edit by PR", pr_a, "and PR", pr_b, "in file", reason["file"])
 
     if verdict == "conflict":
         tool_says=True
@@ -63,5 +61,5 @@ for pr_a, pr_b, clashes in result:
 print("Total conflicts found:", conflict_count)
 print("Total same edits found:", same_edit_count)
 print("Total PRs checked:", len(prs))
-print("Total PR pairs checked:", len(result))
+print("Total PR pairs checked:", len(pairs))
 print("Git agrees on", agree_count, "of", git_checked, "pairs")
