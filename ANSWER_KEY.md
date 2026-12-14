@@ -46,3 +46,27 @@ PyInquirer, 14 pairs among 127, 145, 147, 157, 162, 193: same edit
 PyInquirer 144×195: conflict
 PyInquirer 168×205: conflict
 Expected PyInquirer summary: 2 conflicts, 14 same edits, git agrees on all conflict/safe verdicts
+
+## scenario D
+*when 2 prs try to change the same function even if they are touching far apart lines*
+git considers them as safe(to be confirmed by running it) but they break the function
+base is cp-practice main at eb35106, with apply_discount on lines 4–10 of shop/pricing.py
+PR A changes lines 5–6 (discount as a fraction 0.10, and line 6 without the division). PR B changes line 9 (final price computed from the percent)
+
+Predicted, to be confirmed by hand in a scratch clone:
+parse hunk for both prs: prA={shop/pricing.py:[(5,6)]}
+                         prB={shop/pricing.py:[(9,9)]}
+
+comparing both using compair_pair the result is safe as 5 <= 9+1 holds, but 9 <= 6+1 does not hold, so no overlap
+ BUT!!!
+ PR A alone: all 5 tests pass (apply_discount(100) is 90.0).
+PR B alone: all 5 tests pass (90.0).
+Merged: apply_discount(100) returns 99.9, so test_apply_discount fails. test_total fails as well, because it calls apply_discount on a subtotal of 75 and expects 67.5.
+
+Layer 2 says: FLAG. Both PRs change the same function, shop/pricing.py::apply_discount
+(PR A lines 5–6 and PR B line 9 both sit inside lines 4–10 of the base file).
+
+Cross pairs (each of PRs #1–#5 with each scenario D PR, 10 pairs): different files,
+so Layer 1: safe, Layer 2: no flag, git: should be clean.
+Old pairs 1×2 and 4×5 stay "conflict" (Layer 1); Layer 2 would also see the same
+function for them (format_money, total).
