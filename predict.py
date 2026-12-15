@@ -48,10 +48,11 @@ for pr_a, pr_b in pairs:
         for reason in answer["reasons"]:
             print("Same edit by PR", pr_a, "and PR", pr_b, "in file", reason["file"])
 
+    tool_says= False
     if verdict == "conflict":
-        tool_says=True
-    else:
-        tool_says=False
+        for reason in answer["reasons"]:
+            if reason["layer"] == 1:
+                tool_says=True
     try:
         git_says=merge_check(folder, pr_a, pr_b)
         git_checked=git_checked+1
@@ -65,4 +66,4 @@ print("Total conflicts found:", conflict_count)
 print("Total same edits found:", same_edit_count)
 print("Total PRs checked:", len(prs))
 print("Total PR pairs checked:", len(pairs))
-print("Git agrees on", agree_count, "of", git_checked, "pairs")
+print("Git agrees with layer 1 on", agree_count, "of", git_checked, "pairs")
