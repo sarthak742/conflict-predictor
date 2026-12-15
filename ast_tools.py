@@ -31,17 +31,3 @@ def changed_functions(file_text, ranges):
                 results.append(label)
     return results
 
-
-text = """prices = {"apple":30 , "bread":45}
-def get_price(item):
-    return prices[item]
-def apply_discount(price):
-    discount = 10
-    discount_amount = (price * discount) / 100
-    if discount_amount < 0:
-        discount_amount = 0
-    final_price = price - discount_amount
-    return final_price
-"""
-print(changed_functions(text, [(5, 6)]))
-print(changed_functions(text, [(1, 2)]))
