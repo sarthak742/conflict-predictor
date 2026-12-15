@@ -70,3 +70,11 @@ Cross pairs (each of PRs #1–#5 with each scenario D PR, 10 pairs): different f
 so Layer 1: safe, Layer 2: no flag, git: should be clean.
 Old pairs 1×2 and 4×5 stay "conflict" (Layer 1); Layer 2 would also see the same
 function for them (format_money, total).
+
+## scenario D results 
+PR #6 = branch d1 (5fb2519), PR #7 = branch d2 (8a7a476).
+Git (merge-tree d1 d2) says: CLEAN (ran Dec 15, 12:45, exit 0).
+Tests on the merged code (scratch branch: d1 + d2 merged): 2 failed, 3 passed.
+  test_apply_discount: apply_discount(100) returned 99.9, expected 90.0
+  test_total: total(["apple", "bread"]) returned 74.925, expected 67.5
+All predictions confirmed.
