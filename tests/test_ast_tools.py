@@ -1,4 +1,4 @@
-from ast_tools import functions_in
+from ast_tools import functions_in,changed_functions
 def test_one_function():
     text="""def format_money(amount):
     x = f"₹{amount:.2f}"
@@ -29,3 +29,73 @@ def test_nested_functions():
         return x
     return inner"""
     assert functions_in(text) == [("outer", 1, 5)]
+
+def test_inside_one_function():
+    ranges=[(5,6)]
+    text="""prices = {"apple":30 , "bread":45}
+def get_price(item):
+    return prices[item]
+def apply_discount(price):
+    discount = 10
+    discount_amount = (price * discount) / 100
+    if discount_amount < 0:
+        discount_amount = 0
+    final_price = price - discount_amount
+    return final_price"""
+    assert changed_functions(text, ranges) == ["apply_discount"]
+
+def test_module_level_and_a_function():
+    ranges=[(1,2)]
+    text="""prices = {"apple":30 , "bread":45}
+def get_price(item):
+    return prices[item]
+def apply_discount(price):
+    discount = 10
+    discount_amount = (price * discount) / 100
+    if discount_amount < 0:
+        discount_amount = 0
+    final_price = price - discount_amount
+    return final_price"""
+    assert changed_functions(text, ranges) == ["<module>","get_price"]
+
+def test_crossing_functions():
+    ranges=[(3,5)]
+    text="""prices = {"apple":30 , "bread":45}
+def get_price(item):
+    return prices[item]
+def apply_discount(price):
+    discount = 10
+    discount_amount = (price * discount) / 100
+    if discount_amount < 0:
+        discount_amount = 0
+    final_price = price - discount_amount
+    return final_price"""
+    assert changed_functions(text, ranges) == ["get_price","apply_discount"]
+
+def test_two_rages_same_function():
+    ranges=[(5,5),(9,9)]
+    text="""prices = {"apple":30 , "bread":45}
+def get_price(item):
+    return prices[item]
+def apply_discount(price):
+    discount = 10
+    discount_amount = (price * discount) / 100
+    if discount_amount < 0:
+        discount_amount = 0
+    final_price = price - discount_amount
+    return final_price"""
+    assert changed_functions(text, ranges) == ["apply_discount"]
+
+def test_no_ranges():
+    ranges=[]
+    text="""prices = {"apple":30 , "bread":45}
+def get_price(item):
+    return prices[item]
+def apply_discount(price):
+    discount = 10
+    discount_amount = (price * discount) / 100
+    if discount_amount < 0:
+        discount_amount = 0
+    final_price = price - discount_amount
+    return final_price"""
+    assert changed_functions(text, ranges) == []
