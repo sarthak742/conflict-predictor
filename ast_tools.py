@@ -10,9 +10,9 @@ def functions_in(file_text):
     for node in tree.body:
         if isinstance(node,ast.ClassDef):
             for subnode in node.body:
-                if isinstance(subnode, ast.FunctionDef):
+                if isinstance(subnode, ast.FunctionDef) or isinstance(subnode, ast.AsyncFunctionDef):
                     results.append((node.name+"."+subnode.name, subnode.lineno, subnode.end_lineno))
-        if isinstance(node, ast.FunctionDef):
+        if isinstance(node, ast.FunctionDef) or isinstance(node, ast.AsyncFunctionDef):
             results.append((node.name, node.lineno, node.end_lineno))
 
     return results

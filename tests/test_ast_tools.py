@@ -99,3 +99,11 @@ def apply_discount(price):
     final_price = price - discount_amount
     return final_price"""
     assert changed_functions(text, ranges) == []
+
+def test_async_function():
+    text="""async def fetch(item):
+    return item
+class Shop:
+    async def load(self):
+        return 1"""
+    assert functions_in(text) == [("fetch", 1, 2), ("Shop.load", 4, 5)]
