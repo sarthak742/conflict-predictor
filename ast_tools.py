@@ -1,4 +1,7 @@
 import ast
+from cProfile import label
+
+from packaging import ranges
 
 
 def functions_in(file_text):
@@ -14,11 +17,31 @@ def functions_in(file_text):
 
     return results
 
-if __name__=="__main__":
-    text = """class Cart:
-    def total(self):
-        return 0
-def helper():
-    return 1
+def changed_functions(file_text, ranges):
+    functions = functions_in(file_text)
+    results = []
+    for start, end in ranges:
+        for line_number in range(start, end + 1):
+            label = "<module>"
+            for name, first_line, last_line in functions:
+                if first_line <= line_number <= last_line:
+                    label = name
+                    break
+            if label not in results:
+                results.append(label)
+    return results
+
+
+text = """prices = {"apple":30 , "bread":45}
+def get_price(item):
+    return prices[item]
+def apply_discount(price):
+    discount = 10
+    discount_amount = (price * discount) / 100
+    if discount_amount < 0:
+        discount_amount = 0
+    final_price = price - discount_amount
+    return final_price
 """
-    print(functions_in(text))
+print(changed_functions(text, [(5, 6)]))
+print(changed_functions(text, [(1, 2)]))
