@@ -1,7 +1,10 @@
 import ast
-from cProfile import label
 
-from packaging import ranges
+# first_line(node) → 1 for a function with an @ line on line 1 and its def on line 2
+def first_line(node):
+    if len(node.decorator_list) > 0:
+        return node.decorator_list[0].lineno
+    return node.lineno
 
 
 def functions_in(file_text):
@@ -11,9 +14,9 @@ def functions_in(file_text):
         if isinstance(node,ast.ClassDef):
             for subnode in node.body:
                 if isinstance(subnode, ast.FunctionDef) or isinstance(subnode, ast.AsyncFunctionDef):
-                    results.append((node.name+"."+subnode.name, subnode.lineno, subnode.end_lineno))
+                    results.append((node.name+"."+subnode.name, first_line(subnode), subnode.end_lineno))
         if isinstance(node, ast.FunctionDef) or isinstance(node, ast.AsyncFunctionDef):
-            results.append((node.name, node.lineno, node.end_lineno))
+             results.append((node.name, first_line(node), node.end_lineno))
 
     return results
 

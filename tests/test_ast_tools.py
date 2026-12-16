@@ -1,4 +1,5 @@
 from ast_tools import functions_in,changed_functions
+
 def test_one_function():
     text="""def format_money(amount):
     x = f"₹{amount:.2f}"
@@ -107,3 +108,9 @@ class Shop:
     async def load(self):
         return 1"""
     assert functions_in(text) == [("fetch", 1, 2), ("Shop.load", 4, 5)]
+
+def test_decorated_function():
+    text="""@login_required
+def get_price(item):
+    return prices[item]"""
+    assert functions_in(text) == [("get_price", 1, 3)]
