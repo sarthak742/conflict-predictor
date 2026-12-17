@@ -24,10 +24,16 @@ def layer1n2(folder,record_a,record_b):
     shared_hunks = hunks_a.keys() & hunks_b.keys()
     answer = layer1(folder, record_a, record_b)
     for file in sorted(shared_hunks):
-        text_a=file_at(folder, record_a["base_rev"],file)
-        changed_a=changed_functions(text_a, hunks_a[file])
-        text_b=file_at(folder, record_b["base_rev"],file)
-        changed_b=changed_functions(text_b, hunks_b[file])
+        if not file.endswith(".py"):
+            continue
+        try:
+            text_a=file_at(folder, record_a["base_rev"],file)
+            changed_a=changed_functions(text_a, hunks_a[file])
+            text_b=file_at(folder, record_b["base_rev"],file)
+            changed_b=changed_functions(text_b, hunks_b[file])
+        except (RuntimeError, SyntaxError) as e:
+            continue
+
         for name in changed_a:
             if name in changed_b and name != "<module>":
                 answer["reasons"].append({"layer": 2, "file": file, "detail": name})

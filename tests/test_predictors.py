@@ -1,4 +1,4 @@
-from predictors import layer1
+from predictors import layer1,layer1n2
 
 def read_fixture(name):
     return open(f"tests/fixtures/{name}", encoding="utf-8").read()
@@ -18,3 +18,20 @@ def test_layer1_safe():
     record_b = make_record(3, "new_file.diff")
     answer = layer1("unused", record_a, record_b)
     assert answer == {"verdict": "safe", "reasons": []}
+
+def test_layer1n2_skips_non_python_file():
+    diff_prA="""--- a/README.rst
++++ b/README.rst
+@@ -3 +3 @@
+-old line
++new line from A"""
+    diff_prB="""--- a/README.rst
++++ b/README.rst
+@@ -3 +3 @@
+-old line
++new line from B"""
+    record_a = {"id": 1, "base_rev": "x", "head": "x", "diff": diff_prA}
+    record_b = {"id": 2, "base_rev": "x", "head": "x", "diff": diff_prB}
+    answer = layer1n2("unused", record_a, record_b)
+    assert answer == {"verdict": "conflict",
+ "reasons": [{"layer": 1, "file": "README.rst", "detail": ((3, 3), (3, 3))}]}
