@@ -88,3 +88,15 @@ Layer 1 numbers must not move:
 Conflicts: 2 plus the pairs that only Layer 2 flags. How many: UNKNOWN (decided by running it).
 README.rst is not Python: Layer 2 must skip it without crashing.
 After the run: every extra Layer 2 flag gets a one-line reason. No rule is changed because of them.
+
+### PyInquirer with Layer 2: results (ran Dec 17, output in results/pyinquirer_run_layer2.txt)
+All predictions held: 14 same edits, git agrees with layer 1 on 153 of 153, README.rst skipped, no crash.
+Conflicts: 7 = 2 from Layer 1 + 5 flagged by Layer 2 only.
+The 5 Layer 2-only flags (all: same function, different lines, git clean):
+  138×168  prompts/checkbox.py question (131 lines): 138 edits 160, 219, 228; 168 edits 163, 239-241
+  138×205  same function: 138 edits 160; 205 edits 163
+  140×143  prompt.py prompt (96 lines): 140 edits 71; 143 edits 38, 59, 64, 73
+  140×180  same function: 140 edits 71; 180 edits 14, 99
+  143×180  same function: 143 edits 38, 59, 64, 73; 180 edits 14, 99
+Truth for these 5: UNKNOWN (tests on the merged code were not run).
+Finding: all 5 are in two long functions. Long functions attract Layer 2 flags. No rule changed.
