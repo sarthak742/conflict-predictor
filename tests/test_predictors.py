@@ -35,3 +35,10 @@ def test_layer1n2_skips_non_python_file():
     answer = layer1n2("unused", record_a, record_b)
     assert answer == {"verdict": "conflict",
  "reasons": [{"layer": 1, "file": "README.rst", "detail": ((3, 3), (3, 3))}]}
+
+def test_layer1n2_same_edit_stays_same_edit():
+    record_a = make_record(1, "pr1_same_line.diff")
+    record_b = make_record(2, "pr1_same_line.diff")
+    answer = layer1n2("unused", record_a, record_b)
+    assert answer == {"verdict": "same edit",
+ "reasons": [{"layer": 1, "file": "shop/utils.py", "detail": ((2, 2), (2, 2))}]}

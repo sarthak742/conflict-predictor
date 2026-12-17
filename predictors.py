@@ -23,6 +23,8 @@ def layer1n2(folder,record_a,record_b):
     hunks_b = parse_hunks(record_b["diff"])
     shared_hunks = hunks_a.keys() & hunks_b.keys()
     answer = layer1(folder, record_a, record_b)
+    if answer["verdict"] == "same edit":
+        return answer
     for file in sorted(shared_hunks):
         if not file.endswith(".py"):
             continue
