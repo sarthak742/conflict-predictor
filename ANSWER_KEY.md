@@ -78,3 +78,13 @@ Tests on the merged code (scratch branch: d1 + d2 merged): 2 failed, 3 passed.
   test_apply_discount: apply_discount(100) returned 99.9, expected 90.0
   test_total: total(["apple", "bread"]) returned 74.925, expected 67.5
 All predictions confirmed.
+
+
+## PyInquirer with Layer 2 (development data), written before the run, Dec 17
+Layer 1 numbers must not move:
+  same edits: 14
+  git agrees with layer 1: 153 of 153
+  144×195 (README.rst) and 168×205 (checkbox.py) stay "conflict"
+Conflicts: 2 plus the pairs that only Layer 2 flags. How many: UNKNOWN (decided by running it).
+README.rst is not Python: Layer 2 must skip it without crashing.
+After the run: every extra Layer 2 flag gets a one-line reason. No rule is changed because of them.
