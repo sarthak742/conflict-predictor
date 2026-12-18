@@ -71,6 +71,41 @@ def parse_new_lines(diff_text):
             result[current_file][current_range] += diff_lines[i][1:]+ "\n"
     return result
 
+
+
+def parse_new_ranges(diff):
+    result = {}
+    diff_lines = diff.splitlines()
+    for i in range(len(diff_lines)):
+        if diff_lines[i].startswith("--- "):
+            old_line = diff_lines[i]
+
+        elif diff_lines[i].startswith("+++ "):
+            if old_line == "--- /dev/null":
+                current_file = diff_lines[i][6:]
+            else:
+                current_file = old_line[6:]
+            result[current_file] = []
+
+        elif diff_lines[i].startswith("@@"):
+
+                diffs=diff_lines[i].split(" ")
+                new_part=diffs[2]
+        
+                new=new_part[1:].split(",")
+        
+                new_start=int(new[0])
+        
+                if "," in new_part:
+                    new_count=int(new[1])
+        
+                else:
+                    new_count=1
+                if new_count > 0:
+                    result[current_file].append((new_start, new_start+new_count-1))
+                     
+    return result
+
 if __name__ == "__main__":
     text = open("tests/fixtures/pr2_two_lines.diff", encoding="utf-8").read()
     print(parse_hunks(text))

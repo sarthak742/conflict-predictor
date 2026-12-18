@@ -1,4 +1,4 @@
-from parse_diff import parse_hunks,parse_new_lines
+from parse_diff import parse_hunks,parse_new_lines,parse_new_ranges
 
 def read_fixture(name):
     return open(f"tests/fixtures/{name}", encoding="utf-8").read()
@@ -23,3 +23,16 @@ def test_parse_new_lines_two_hunks_one_file():
     assert parse_new_lines(read_fixture("two_hunks_one_file.diff")) == {"shop/pricing.py": {(2, 2): "new\n", (9, 11): "x\ny\nz\n"}}
 def test_parse_new_lines_new_file():
     assert parse_new_lines(read_fixture("new_file.diff")) == {"shop/new.py": {(0, 0): "one\ntwo\nthree\n"}}
+def test_insertion_diff():
+    assert parse_new_ranges(read_fixture("insertion.diff")) == {"shop/utils.py": [(6, 7)]}
+def test_pr1_same_line_diff():
+    assert parse_new_ranges(read_fixture("pr1_same_line.diff")) == {"shop/utils.py": [(2, 2)]}
+def test_new_file_diff():
+    assert parse_new_ranges(read_fixture("new_file.diff")) == {"shop/new.py": [(1, 3)]}
+def test_only_deletions_diff():
+    diff_text="""--- a/x.py
++++ b/x.py
+@@ -3,2 +2,0 @@
+-first old line
+-second old line """
+    assert parse_new_ranges(diff_text) == {"x.py": []}
