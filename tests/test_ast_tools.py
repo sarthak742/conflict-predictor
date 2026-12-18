@@ -1,4 +1,4 @@
-from ast_tools import functions_in,changed_functions
+from ast_tools import functions_in,changed_functions, names_used
 
 def test_one_function():
     text="""def format_money(amount):
@@ -114,3 +114,46 @@ def test_decorated_function():
 def get_price(item):
     return prices[item]"""
     assert functions_in(text) == [("get_price", 1, 3)]
+
+def test_checkout_names_used_same_line():
+    ranges=[(5, 5)]
+    text="""from shop.pricing import get_price,apply_discount
+def total(cart):
+    subtotal=0
+    for item in cart:
+        subtotal = subtotal + get_price(item)
+    final = apply_discount(subtotal)
+    return final"""
+    assert names_used(text, ranges) == {"get_price"}
+def test_checkout_names_used_crossing_lines():
+    ranges=[(5, 6)]
+    text="""from shop.pricing import get_price,apply_discount
+def total(cart):
+    subtotal=0
+    for item in cart:
+        subtotal = subtotal + get_price(item)
+    final = apply_discount(subtotal)
+    return final"""
+    assert names_used(text, ranges) == {"get_price", "apply_discount"}
+def test_checkout_no_names_used():
+    ranges=[(1, 2)]
+    text="""from shop.pricing import get_price,apply_discount
+def total(cart):
+    subtotal=0
+    for item in cart:
+        subtotal = subtotal + get_price(item)
+    final = apply_discount(subtotal)
+    return final"""
+    assert names_used(text, ranges) == set()
+def test_dotted_names():
+    ranges=[(2, 2)]
+    text="""def area(r, cart):
+    price = cart.get_price("apple")
+    return math.floor(r) * helper(price)"""
+    assert names_used(text, ranges) == {"get_price"}
+def test_name_in_string():
+    ranges=[(2, 2)]
+    text="""def remind(item):
+    print("remember to call get_price(item) later")"""
+    assert names_used(text, ranges) == {"print"}
+

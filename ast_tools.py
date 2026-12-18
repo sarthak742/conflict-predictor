@@ -34,3 +34,20 @@ def changed_functions(file_text, ranges):
                 results.append(label)
     return results
 
+def names_used(file_text,ranges):
+    tree=ast.parse(file_text)
+    names=set()
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        if isinstance(node.func, ast.Name):
+            name=node.func.id
+        elif isinstance(node.func, ast.Attribute):
+            name=node.func.attr
+        else:  
+            continue
+        for start, end in ranges:
+            for line_number in range(start, end + 1):
+                if node.lineno == line_number:
+                    names.add(name)
+    return names
