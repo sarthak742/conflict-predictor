@@ -100,3 +100,22 @@ The 5 Layer 2-only flags (all: same function, different lines, git clean):
   143×180  same function: 143 edits 38, 59, 64, 73; 180 edits 14, 99
 Truth for these 5: UNKNOWN (tests on the merged code were not run).
 Finding: all 5 are in two long functions. Long functions attract Layer 2 flags. No rule changed.
+
+## Scenario E: one PR changes a function, the other PR calls it (written before anything runs, Dec 19)
+Base: cp-practice main at eb35106.
+PR A (branch e1): shop/pricing.py line 3, get_price returns paise (prices[item] * 100).
+  Also tests/test_shop.py: test_get_price expects 4500, test_total expects 6750.0.
+PR B (branch e2): new file shop/report.py, bread_cost(loaves) = get_price("bread") * loaves.
+  New file tests/test_report.py expects bread_cost(2) == 90.
+Predicted, to be confirmed by hand:
+  PR A alone: all tests pass. PR B alone: all tests pass (bread_cost(2) = 90).
+  Git (merge-tree e1 e2): CLEAN, the two PRs share no file.
+  Tests on the merged code: test_bread_cost FAILS (returns 9000, expected 90).
+  Layer 1: safe. Layer 2: no flag. Both only look at shared files.
+  Layer 3: FLAG. PR B's added lines call get_price, PR A changed get_price.
+Other pairs Layer 3 will flag, all predicted FALSE POSITIVES (merged tests should pass):
+  4 x A: PR 4's added line calls get_price, A changed it.
+  5 x A: A's updated test calls total, PR 5 changed total (a comment).
+  5 x 6 and 5 x 7: PR 5's added line calls apply_discount, PRs 6 and 7 changed it.
+Expected totals (9 PRs, 36 pairs): 8 conflicts = 1x2, 4x5 (Layer 1), 6x7 (Layer 2),
+  AxB, 4xA, 5xA, 5x6, 5x7 (Layer 3). 0 same edits. Git agrees with layer 1 on 36 of 36.
