@@ -119,3 +119,14 @@ Other pairs Layer 3 will flag, all predicted FALSE POSITIVES (merged tests shoul
   5 x 6 and 5 x 7: PR 5's added line calls apply_discount, PRs 6 and 7 changed it.
 Expected totals (9 PRs, 36 pairs): 8 conflicts = 1x2, 4x5 (Layer 1), 6x7 (Layer 2),
   AxB, 4xA, 5xA, 5x6, 5x7 (Layer 3). 0 same edits. Git agrees with layer 1 on 36 of 36.
+
+### Scenario E results (run by hand, Dec 19)
+PR #8 = branch e1 (PR A, cefb7e8), PR #9 = branch e2 (PR B, 9b77b60).
+PR A alone: 5 passed. PR B alone: 6 passed (bread_cost(2) = 90).
+Git (merge-tree e1 e2) says: CLEAN (ran Dec 19, 22:23, exit 0).
+Tests on the merged code (e1 + e2): 1 failed, 5 passed.
+  test_bread_cost: bread_cost(2) returned 9000, expected 90.
+The four predicted false positives, tests on the merged code:
+  4 x 8 (h1 + e1): 5 passed.   5 x 8 (h2 + e1): 5 passed.
+  5 x 6 (h2 + d1): 5 passed.   5 x 7 (h2 + d2): 5 passed.
+All predictions confirmed. The tool has not been run on these PRs yet.
