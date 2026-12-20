@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from github_api import list_open_prs
 from git_tools import clone_repo,merge_check,build_record
-from predictors import layer1n2
+from predictors import layer1n2n3
 # 1. read the repo name from the command line (argparse, Concept 37)
 parser = argparse.ArgumentParser(description="Predict conflicts between open PRs.")
 parser.add_argument("repo", help="GitHub repo as owner/name, e.g. psf/requests")
@@ -31,7 +31,7 @@ agree_count=0
 git_checked=0
 same_edit_count=0
 for pr_a, pr_b in pairs:
-    answer = layer1n2(folder, records_by_pr[pr_a], records_by_pr[pr_b])
+    answer = layer1n2n3(folder, records_by_pr[pr_a], records_by_pr[pr_b])
     verdict = answer["verdict"]
 
     if verdict == "conflict":
@@ -43,6 +43,12 @@ for pr_a, pr_b in pairs:
                 print("  PR", pr_b, "hunk:", reason["detail"][1])
             if reason["layer"] == 2:
                 print("caught by layer",reason["layer"],"(prs",pr_a,",",pr_b,"changes:", reason["detail"],reason["file"],")")
+            if reason["layer"] == 3:
+                if reason["changed_by"] == pr_a:
+                    caller=pr_b
+                else:
+                    caller=pr_a
+                print("caught by layer 3 ( PR", reason["changed_by"], "changes", reason["detail"], "in", reason["file"], ", PR", caller, "calls it )")
     elif verdict == "same edit":
         same_edit_count=same_edit_count+1
         for reason in answer["reasons"]:

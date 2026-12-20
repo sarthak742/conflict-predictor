@@ -1,0 +1,20 @@
+﻿Conflict between PR 1 and PR 2 in file shop/utils.py
+  PR 1 hunk: (2, 2)
+  PR 2 hunk: (1, 2)
+caught by layer 2 (prs 1 , 2 changes: format_money shop/utils.py )
+Conflict between PR 4 and PR 5 in file shop/checkout.py
+  PR 4 hunk: (5, 5)
+  PR 5 hunk: (6, 6)
+caught by layer 2 (prs 4 , 5 changes: total shop/checkout.py )
+caught by layer 3 ( PR 4 changes total in shop/checkout.py , PR 10 calls it )
+caught by layer 3 ( PR 10 changes get_price in shop/pricing.py , PR 4 calls it )
+caught by layer 3 ( PR 6 changes apply_discount in shop/pricing.py , PR 5 calls it )
+caught by layer 3 ( PR 7 changes apply_discount in shop/pricing.py , PR 5 calls it )
+caught by layer 3 ( PR 5 changes total in shop/checkout.py , PR 10 calls it )
+caught by layer 2 (prs 6 , 7 changes: apply_discount shop/pricing.py )
+caught by layer 3 ( PR 10 changes get_price in shop/pricing.py , PR 11 calls it )
+Total conflicts found: 8
+Total same edits found: 0
+Total PRs checked: 9
+Total PR pairs checked: 36
+Git agrees with layer 1 on 36 of 36 pairs

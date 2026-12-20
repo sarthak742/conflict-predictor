@@ -1,6 +1,6 @@
-from parse_diff import parse_hunks, parse_new_lines
+from parse_diff import parse_hunks, parse_new_lines,parse_new_ranges
 from compare import compare_pair, pair_verdict
-from ast_tools import changed_functions, functions_in
+from ast_tools import changed_functions, functions_in, names_used
 from git_tools import file_at
 # layer1("work/cp-practice", record_1, record_2)
 # → {"verdict": "conflict",
@@ -43,3 +43,51 @@ def layer1n2(folder,record_a,record_b):
         answer["verdict"] = "conflict"
     return answer
 
+
+def changed_in_pr(folder,record):
+    hunks=parse_hunks(record["diff"])
+    result=[]
+    for file in sorted(hunks.keys()):
+        if not file.endswith(".py"):
+            continue
+        try:
+            text=file_at(folder,record["base_rev"],file)
+            changed=changed_functions(text,hunks[file])
+        except (RuntimeError, SyntaxError) as e:
+            continue
+        for name in changed:
+            if name != "<module>":
+                result.append((file,name))
+    return result
+
+def used_in_pr(folder,record):
+    f_range=parse_new_ranges(record["diff"])
+    result=set()
+    for file in sorted(f_range.keys()):
+        if not file.endswith(".py"):
+            continue
+        try:
+            text=file_at(folder,record["head"],file)
+            file_ranges=names_used(text,f_range[file])
+        except (RuntimeError, SyntaxError) as e:
+            continue
+        result.update((name) for name in file_ranges)
+    return result
+
+def layer1n2n3(folder,record_a,record_b):
+    answer=layer1n2(folder,record_a,record_b)
+    if answer["verdict"] == "same edit":
+        return answer
+    used_a=used_in_pr(folder,record_a)
+    changed_a=changed_in_pr(folder,record_a)
+    used_b=used_in_pr(folder,record_b)
+    changed_b=changed_in_pr(folder,record_b)
+    for file_a,name_a in changed_a:
+        if name_a in used_b:
+            answer["reasons"].append({"layer": 3, "file": file_a, "detail": name_a,"changed_by": record_a["id"]})
+    for file_b,name_b in changed_b:
+        if name_b in used_a:
+            answer["reasons"].append({"layer": 3, "file": file_b, "detail": name_b,"changed_by": record_b["id"]})
+    if answer["verdict"] == "safe" and answer["reasons"] != []:
+        answer["verdict"] = "conflict"
+    return answer

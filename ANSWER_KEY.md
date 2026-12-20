@@ -130,3 +130,14 @@ The four predicted false positives, tests on the merged code:
   4 x 8 (h1 + e1): 5 passed.   5 x 8 (h2 + e1): 5 passed.
   5 x 6 (h2 + d1): 5 passed.   5 x 7 (h2 + d2): 5 passed.
 All predictions confirmed. The tool has not been run on these PRs yet.
+
+### Scenario E: tool results (Layer 3, ran Dec 20, output in results/cp_practice_run_layer3.txt)
+Renumbering: PRs #8 and #9 were merged into main by mistake on Dec 20. Main was reset to eb35106
+  and the same branches reopened as PR #10 (e1, cefb7e8) and PR #11 (e2, 9b77b60). Read 8 as 10, 9 as 11.
+Totals: 9 PRs, 36 pairs, 8 conflicts, 0 same edits, git agrees with layer 1 on 36 of 36. As predicted.
+10 x 11: FLAG at layer 3 (PR 10 changes get_price, PR 11 calls it). Git: clean. Tests on merge: fail.
+  TRUE POSITIVE. Git and layers 1 and 2 all miss it.
+4 x 10, 5 x 10, 5 x 6, 5 x 7: FLAG at layer 3, as predicted. Tests on each merge: pass. FALSE POSITIVES.
+Not predicted: 4 x 10 has two layer 3 reasons. The key listed only "PR 4 calls get_price"; the run also
+  shows "PR 4 changes total, PR 10's updated test calls it". Same verdict for the pair.
+Layer 3 on this repo: 5 pairs flagged, 1 real break, 4 false alarms.
