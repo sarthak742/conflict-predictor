@@ -170,3 +170,13 @@ Side effects on the other open PRs, predicted:
   Every other pair with A or B: safe.
 Expected totals (11 PRs, 55 pairs): 10 conflicts = the 8 from scenario E plus 6xB and 7xB.
   0 same edits. Git agrees with layer 1 on 55 of 55.
+
+### Scenario B results (ran Dec 21, output in results/cp_practice_run_layer3_with_b.txt)
+PR #12 = branch b1 (PR A, 3c233d8), PR #13 = branch b2 (PR B, 1a1c499).
+12 x 13: git merge-tree b1 b2 exit 0 (CLEAN). Tests on the merged code: 5 passed.
+  Tool: SAFE at every layer, no line printed for the pair. As predicted.
+6 x 13 and 7 x 13: tool FLAGS at layer 3 (PRs 6 and 7 change apply_discount, PR 13 calls it).
+  Git: clean. Tests on the merged code (d1 + b2, d2 + b2): 5 passed each. FALSE POSITIVES, as predicted.
+Totals: 11 PRs, 55 pairs, 10 conflicts, 0 same edits, git agrees with layer 1 on 55 of 55. As predicted.
+Layer 3 on cp-practice now: 7 pairs flagged, 1 real break (10 x 11), 6 false alarms.
+  Recorded as is. No special-casing.
