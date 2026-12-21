@@ -43,7 +43,10 @@ def layer1n2(folder,record_a,record_b):
         answer["verdict"] = "conflict"
     return answer
 
-
+# changed_in_pr("work/cp-practice", record_10)
+# → [("shop/pricing.py", "get_price"),
+#    ("tests/test_shop.py", "test_get_price"),
+#    ("tests/test_shop.py", "test_total")]
 def changed_in_pr(folder,record):
     hunks=parse_hunks(record["diff"])
     result=[]
@@ -59,7 +62,7 @@ def changed_in_pr(folder,record):
             if name != "<module>":
                 result.append((file,name))
     return result
-
+##{"get_price", "bread_cost"}
 def used_in_pr(folder,record):
     f_range=parse_new_ranges(record["diff"])
     result=set()
@@ -68,12 +71,12 @@ def used_in_pr(folder,record):
             continue
         try:
             text=file_at(folder,record["head"],file)
-            file_ranges=names_used(text,f_range[file])
+            found=names_used(text,f_range[file])
         except (RuntimeError, SyntaxError) as e:
             continue
-        result.update((name) for name in file_ranges)
+        result.update(found)
     return result
-
+##{"verdict": "conflict", "reasons": [{"layer": 3, "file": "shop/pricing.py", "detail": "get_price", "changed_by": 10}]}
 def layer1n2n3(folder,record_a,record_b):
     answer=layer1n2(folder,record_a,record_b)
     if answer["verdict"] == "same edit":
@@ -83,10 +86,10 @@ def layer1n2n3(folder,record_a,record_b):
     used_b=used_in_pr(folder,record_b)
     changed_b=changed_in_pr(folder,record_b)
     for file_a,name_a in changed_a:
-        if name_a in used_b:
+        if name_a.split(".")[-1] in used_b:
             answer["reasons"].append({"layer": 3, "file": file_a, "detail": name_a,"changed_by": record_a["id"]})
     for file_b,name_b in changed_b:
-        if name_b in used_a:
+        if name_b.split(".")[-1] in used_a:
             answer["reasons"].append({"layer": 3, "file": file_b, "detail": name_b,"changed_by": record_b["id"]})
     if answer["verdict"] == "safe" and answer["reasons"] != []:
         answer["verdict"] = "conflict"
