@@ -141,3 +141,32 @@ Totals: 9 PRs, 36 pairs, 8 conflicts, 0 same edits, git agrees with layer 1 on 3
 Not predicted: 4 x 10 has two layer 3 reasons. The key listed only "PR 4 calls get_price"; the run also
   shows "PR 4 changes total, PR 10's updated test calls it". Same verdict for the pair.
 Layer 3 on this repo: 5 pairs flagged, 1 real break, 4 false alarms.
+
+
+## Scenario F: The false alarm trap
+no new prs are used we will be using the same previous prs
+example, 5 × 10: PR 5 changed total (a comment). PR 10's updated test calls total. Layer 3 flags the pair. Git says clean. Tests on the merge (h2 + e1): 5 passed. So it's a false alarm.
+Similarly 4 × 10, 5 × 6, 5 × 7. All flagged at layer 3, all pass on the merge.
+Why it happens: the rule matches names. It can't tell a comment from a change in behaviour.
+What is done about it: nothing yet it's recorded as is with no special-casing for now.
+The number: layer 3 flagged 5 pairs, 1 real break, 4 false alarms.
+
+
+## Scenario B: same file, far lines, different functions (written before anything runs, Dec 21)
+Base: cp-practice main eb35106. File: tests/test_shop.py.
+PR A (branch b1): line 9 becomes  assert get_stock("bread") == 45        (inside test_get_stock)
+PR B (branch b2): line 13 becomes assert apply_discount(200) == 180.0    (inside test_apply_discount)
+Each alone: 5 passed.
+A x B, predicted:
+  Layer 1: safe. Hunks (9,9) and (13,13) do not overlap and are not neighbours.
+  Git (merge-tree b1 b2): CLEAN.
+  Layer 2: no flag. A changed test_get_stock, B changed test_apply_discount.
+  Layer 3: no flag. A calls get_stock, B calls apply_discount; neither PR changed those.
+  Tests on the merged code: 5 passed.
+  Tool verdict: SAFE.
+Side effects on the other open PRs, predicted:
+  6 x B and 7 x B: Layer 3 FLAG. PRs 6 and 7 changed apply_discount, B's new line calls it.
+    Tests on each merge should pass (200 -> 180.0 in both versions): FALSE POSITIVES.
+  Every other pair with A or B: safe.
+Expected totals (11 PRs, 55 pairs): 10 conflicts = the 8 from scenario E plus 6xB and 7xB.
+  0 same edits. Git agrees with layer 1 on 55 of 55.
