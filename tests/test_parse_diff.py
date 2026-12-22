@@ -36,3 +36,19 @@ def test_only_deletions_diff():
 -first old line
 -second old line """
     assert parse_new_ranges(diff_text) == {"x.py": []}
+# --- deletions (fixtures are real `git diff -U0` output) ---
+# pure_deletion.diff: lines 3-4 of shop/utils.py removed, nothing added
+def test_parse_hunks_pure_deletion():
+    assert parse_hunks(read_fixture("pure_deletion.diff")) == {"shop/utils.py": [(3, 4)]}
+def test_parse_new_lines_pure_deletion():
+    assert parse_new_lines(read_fixture("pure_deletion.diff")) == {"shop/utils.py": {(3, 4): ""}}
+def test_parse_new_ranges_pure_deletion():
+    assert parse_new_ranges(read_fixture("pure_deletion.diff")) == {"shop/utils.py": []}
+# deleted_file.diff: shop/old.py (2 lines) deleted; the "+++" line is /dev/null,
+# so the file name has to come from the "---" line
+def test_parse_hunks_deleted_file():
+    assert parse_hunks(read_fixture("deleted_file.diff")) == {"shop/old.py": [(1, 2)]}
+def test_parse_new_lines_deleted_file():
+    assert parse_new_lines(read_fixture("deleted_file.diff")) == {"shop/old.py": {(1, 2): ""}}
+def test_parse_new_ranges_deleted_file():
+    assert parse_new_ranges(read_fixture("deleted_file.diff")) == {"shop/old.py": []}
