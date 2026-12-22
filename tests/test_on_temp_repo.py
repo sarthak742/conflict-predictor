@@ -201,3 +201,10 @@ def test_layer3_leaves_same_edit_alone(tmp_path):
     assert answer["verdict"] == "same edit"
     for reason in answer["reasons"]:
         assert reason["layer"] == 1
+
+
+def test_merge_check_neighbouring_lines(tmp_path):
+    folder=make_repo(tmp_path, BASE_FILES)
+    pr1=add_pr(tmp_path, 1, {"shop/pricing.py": PRICING.replace("discount = 10", "discount = 20")})
+    pr2=add_pr(tmp_path, 2, {"shop/pricing.py": PRICING.replace("amount = price * discount / 100", "amount = price * discount / 100.00")})
+    assert merge_check(folder, 1, 2) == True
