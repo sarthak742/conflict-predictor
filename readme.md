@@ -10,6 +10,23 @@ open PRs clash with each other. You only find out after one of them is merged an
 the second one suddenly conflicts. And some clashes never show up as a git conflict
 at all: the two PRs merge cleanly and the code is broken afterwards.
 
+
+## What it catches that git can't
+
+In my practice repo, PR 10 changes `get_price` so that it returns paise.
+PR 11 adds a new file with a function `bread_cost`, which calls get_price.
+
+The two PRs don't share a single file, so git thinks its safe and merges them without conflict.
+But after merging both, `bread_cost(2)` returns 9000 when the test expects 90.
+
+The tool flags this pair before anyone merges:
+
+    caught by layer 3 ( PR 10 changes get_price in shop/pricing.py , PR 11 calls it )
+
+It isn't always right. On this repo Layer 3 flagged 7 pairs out of which only 1 was a real break
+and the other 6 were false alarms. I wrote down all false alarms as predictions before running it.
+
+
 ## How it works
 
 1. Lists the open PRs using the GitHub API.
