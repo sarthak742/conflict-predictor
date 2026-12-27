@@ -121,6 +121,9 @@ The two kinds are always reported separately. Git already reports the first kind
 For git merge-tree: conflict = flagged, clean = not flagged. For merge-semantics: any finding =
 flagged, no finding = not flagged; a failure to run = errored.
 
+Time limit: a pair that takes more than 5 minutes for one predictor is stopped and counted as
+errored for that predictor. The limit is the same for every predictor.
+
 ## 6. Scoring
 
 - **One 2×2 table per predictor per data set:** flagged and breaks (TP), flagged and does not
