@@ -195,4 +195,23 @@ as a dated amendment with its reason.
 
 ### Amendments
 
-(none)
+**Dec 29, 2026: how a STALE-bench pair becomes two PRs.** Written after plumbing checks on a few
+Django pairs and the 10 timing pairs, before the full run. No detection rule changed; the tags have
+not moved.
+
+1. Both PRs of a pair start from the pair's one `base_commit`. That is how STALE-bench replays them,
+   and its "does not break" label is about that setup.
+2. A PR is its `code.patch` followed by its `test.patch`, the same as the other two sets, whose
+   patches include tests.
+3. A patch is applied with plain `git apply`. If it does not fit, `git apply --3way` is tried. If
+   that reports a conflict, the pair is errored. A fit check with no predictor gave: 305 pairs
+   plain, 127 three-way, 8 errored. The CSV column `apply` says which, and results are shown for
+   all scored pairs and for the plain-only pairs.
+4. Tried and dropped the same day: starting each PR from its own base. In at least 223 of the 440
+   pairs the older PR is already inside the newer PR's base, so the two were never side by side.
+   Git's merge check reported conflicts on pairs the benchmark says merge cleanly, which is how I
+   noticed.
+5. A limit that follows from this: these are not PRs that were open at the same time. In at least
+   223 of the 440 pairs the older PR had already been merged into Django before the newer one was
+   written. The benchmark replays them as if they were side by side, and so do I. The false-alarm
+   rate is for that replay, not for PRs that really were open together.
