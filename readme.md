@@ -107,7 +107,7 @@ Full output: `results/cp_practice_run_layer3_with_b.txt`
 pytest -q
 ```
 
-73 tests. The ones in `tests/test_on_temp_repo.py` build a small git repo in a temporary
+74 tests. The ones in `tests/test_on_temp_repo.py` build a small git repo in a temporary
 folder, so they need git installed but no network and no cloned repo.
 
 ## Results: the practice repo (development data)
