@@ -1,11 +1,11 @@
 import os
 import subprocess
 import git_tools
-def make_records(repo_folder,base_rev,patch_a,patch_b):
-    subprocess.run(["git", "update-ref", "refs/remotes/origin/evalbase", base_rev], cwd=repo_folder, check=True)
+def make_records(repo_folder,base_a,base_b,patch_a,patch_b):
     records = []
-    for number,patch in [1,patch_a],[2,patch_b]:
+    for number,base_rev,patch in [1,base_a,patch_a],[2,base_b,patch_b]:
         branch = f"patch_{number}"
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/evalbase", base_rev], cwd=repo_folder, check=True)
         subprocess.run(["git", "checkout", "-q", "-f", "-B", branch, base_rev], cwd=repo_folder, check=True)
         subprocess.run(["git","clean", "-fdq"], cwd=repo_folder, check=True)
         subprocess.run(["git", "apply",os.path.abspath(patch)], cwd=repo_folder, check=True)
