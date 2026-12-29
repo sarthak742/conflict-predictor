@@ -8,7 +8,8 @@ def make_records(repo_folder,base_a,base_b,patch_a,patch_b):
         subprocess.run(["git", "update-ref", "refs/remotes/origin/evalbase", base_rev], cwd=repo_folder, check=True)
         subprocess.run(["git", "checkout", "-q", "-f", "-B", branch, base_rev], cwd=repo_folder, check=True)
         subprocess.run(["git","clean", "-fdq"], cwd=repo_folder, check=True)
-        subprocess.run(["git", "apply",os.path.abspath(patch)], cwd=repo_folder, check=True)
+        for patch_file in patch:
+            subprocess.run(["git", "apply",os.path.abspath(patch_file)], cwd=repo_folder, check=True)
         subprocess.run(["git", "add", "-A"], cwd=repo_folder, check=True)
         subprocess.run(["git","commit", "-q", "-m", "eval pr " + str(number)], cwd=repo_folder, check=True)
         subprocess.run(["git", "update-ref", "refs/remotes/origin/pr/" + str(number), branch], cwd=repo_folder, check=True)
