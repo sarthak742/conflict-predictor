@@ -231,3 +231,26 @@ third was still running), and before the other seven.
    did not finish in 5 minutes on Django in my setup. On the two smaller sets it ran in seconds.
 5. Not scored: one of the 10 pairs is also run once with no limit, stopped after 60 minutes, to
    see whether the tool is slow or does not finish. The outcome is added below when it is known.
+
+**Dec 31, 2026, later the same day: outcomes for the note above.**
+
+- All 10 tried pairs were stopped at the 5-minute limit: "errored (time limit) on 10 of 10 tried,
+  430 not run, on this machine".
+- The unlimited run (not scored): on the tenth pair, `django__17554_19884`, the tool finished in
+  6.4 minutes on my machine. So on Django it is slower than the limit, not stuck. At that speed all
+  440 pairs would take about 47 hours. The limit was fixed on Dec 27, before any run, and is the
+  same for every predictor, so the 10 pairs stay "errored".
+- One of the 10 rows shows 1,467 seconds, not 300. The limit fired at 300 seconds, but my runner
+  only stopped the tool itself and then waited for the git processes it had started. The runner was
+  changed to stop the whole process tree (92075f8). Of the seven pairs run after that, six took
+  300.2 to 300.5 seconds and one took 355.7 seconds, so stopping the process tree still took
+  nearly a minute once. The verdicts do not change: all 10 are errored.
+- On Windows the tool reads git's output with the system's default encoding and prints decoding
+  errors for some Django files, then carries on without them. Two checks on whether that changed
+  results already pushed, both with `results/checks/compare.py` (verdict, number of findings,
+  kinds and names, pair by pair):
+  - blind set: run again on my machine with Python forced to read UTF-8 (`PYTHONUTF8=1`).
+    `results/checks/merge_semantics_blind_utf8.csv`: 0 of 30 pairs differ.
+  - Foremerge setup A: run again by the task chat on its own Linux machine, where output is read
+    as UTF-8. `results/checks/merge_semantics_foremerge_a_utf8_linux.csv`: 0 of 96 runs differ.
+    This file was not produced on my machine.
