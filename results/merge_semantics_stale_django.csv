@@ -1,0 +1,11 @@
+set,pair_id,apply,predictor,tool_commit,verdict,n_findings,kinds,seconds,error,findings
+coupled,django__16012_21197,3way,merge_semantics,b883e72,errored,0,,300.03,time limit: more than 300 seconds,[]
+coupled,django__16703_18293,plain,merge_semantics,b883e72,errored,0,,300.02,time limit: more than 300 seconds,[]
+coupled,django__16703_18450,3way,merge_semantics,b883e72,errored,0,,1466.88,time limit: more than 300 seconds,[]
+coupled,django__16703_19113,plain,merge_semantics,b883e72,errored,0,,300.52,time limit: more than 300 seconds,[]
+coupled,django__16703_19478,3way,merge_semantics,b883e72,errored,0,,300.46,time limit: more than 300 seconds,[]
+coupled,django__16703_19986,3way,merge_semantics,b883e72,errored,0,,300.45,time limit: more than 300 seconds,[]
+coupled,django__16703_20495,plain,merge_semantics,b883e72,errored,0,,300.45,time limit: more than 300 seconds,[]
+coupled,django__16757_19440,plain,merge_semantics,b883e72,errored,0,,300.43,time limit: more than 300 seconds,[]
+coupled,django__17554_19874,plain,merge_semantics,b883e72,errored,0,,355.72,time limit: more than 300 seconds,[]
+coupled,django__17554_19884,plain,merge_semantics,b883e72,errored,0,,300.15,time limit: more than 300 seconds,[]
