@@ -1,0 +1,242 @@
+{
+  "pair_01": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "method behaviour changed, but the new subclass does not rely on it",
+    "why": "One PR rewrites ReadingStore.add_many to insert directly instead of calling self.add; the other adds CountingStore, which overrides add_many itself and only uses the returned count, so it does not depend on add being called.",
+    "a_title": "Add CountingStore that tracks batch statistics",
+    "b_title": "Speed up add_many"
+  },
+  "pair_02": {
+    "breaks": true,
+    "conflict": true,
+    "mechanism": "same lines edited differently (textual conflict)",
+    "why": "Both PRs edit the temp entry of VALID_RANGES in config.py with different values ((-90, 60) vs (-60, 70)); git merge reports a conflict.",
+    "a_title": "Widen temperature range for polar stations",
+    "b_title": "Allow desert readings up to 70 C"
+  },
+  "pair_03": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "return value meaning changed + new caller assumes the old one",
+    "why": "One PR changes completeness() from a 0-1 fraction to a 0-100 percentage; the other adds coverage_alert() in alerts.py comparing it with minimum=0.8, so the alert can no longer fire. No exception, merged repo test suite still green.",
+    "a_title": "Report completeness as a percentage",
+    "b_title": "Add coverage alert for sensors with missing readings"
+  },
+  "pair_04": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "shared constant changed, other PR uses it only by name",
+    "why": "One PR raises MAX_BATCH_SIZE from 100 to 250; the other adds batch_count() which reads config.MAX_BATCH_SIZE at call time and never assumes its value.",
+    "a_title": "Raise maximum batch size to 250",
+    "b_title": "Add batch_count helper"
+  },
+  "pair_05": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "function renamed, but the old name is kept as an alias",
+    "why": "One PR renames group_by_sensor to by_sensor and keeps group_by_sensor as an alias; the other adds sensor_means() calling the old name, which still resolves.",
+    "a_title": "Rename group_by_sensor to by_sensor",
+    "b_title": "Add per-sensor means"
+  },
+  "pair_06": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "shared constant/config changed + other PR relies on the old value",
+    "why": "One PR inserts a 'notice' level into ALERT_LEVELS; the other adds should_page() using the hard-coded position 2 for 'critical'. After the merge position 2 is 'warning', so warnings page.",
+    "a_title": "Add a notice alert level",
+    "b_title": "Add paging decision for alerts"
+  },
+  "pair_07": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "exception type changed + caller catches the old one",
+    "why": "One PR makes convert() raise UnitError instead of KeyError; the other adds can_convert() in the same file that catches KeyError, so can_convert raises instead of returning False. Merged repo suite still green.",
+    "a_title": "Add can_convert check",
+    "b_title": "Raise UnitError for unsupported unit conversions"
+  },
+  "pair_08": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "method behaviour changed + subclass relies on it",
+    "why": "One PR rewrites ReadingStore.add_many to insert directly instead of calling self.add; the other adds BoundedStore, a subclass that enforces its capacity by overriding add. After the merge BoundedStore.add_many bypasses the capacity limit. Merged repo suite still green.",
+    "a_title": "Add BoundedStore with a per-sensor capacity",
+    "b_title": "Speed up add_many"
+  },
+  "pair_09": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "return value changed from copy to internal reference + new caller mutates it",
+    "why": "One PR keeps readings sorted on insert and makes ReadingStore.readings() return the internal list; the other adds trimmed_mean() in stats.py that sorts the returned list by value in place. After the merge trimmed_mean silently reorders the store. Both PRs' tests pass merged.",
+    "a_title": "Keep readings sorted on insert",
+    "b_title": "Add trimmed mean"
+  },
+  "pair_10": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "exception type changed, but to a subclass of the one the new caller catches",
+    "why": "One PR makes parse_timestamp raise ParseError instead of ValueError; the other adds parse_range() catching ValueError. ParseError subclasses ValueError, so the handler still works.",
+    "a_title": "Add time range parser",
+    "b_title": "Raise ParseError for malformed timestamps"
+  },
+  "pair_11": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "return value type changed + new caller assumes the old one",
+    "why": "One PR makes summarize() return a Summary dataclass instead of a dict; the other adds daily_means() in store.py that indexes the result with summary['mean'] -> TypeError. Different modules, clean merge.",
+    "a_title": "Return a Summary object from summarize",
+    "b_title": "Add daily mean helper to the store module"
+  },
+  "pair_12": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "default argument changed, but the new caller passes the argument explicitly",
+    "why": "One PR changes format_reading's default precision from 1 to 2; the other adds format_table() which calls format_reading(reading, precision=1) explicitly.",
+    "a_title": "Show two decimals in formatted readings by default",
+    "b_title": "Add plain-text table of readings"
+  },
+  "pair_13": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "same line edited identically by both PRs",
+    "why": "Both PRs change the wind entry of VALID_RANGES to exactly the same value (0.0, 115.0); git merges identical changes cleanly. Their other changes (knots conversions, a new test) do not interact.",
+    "a_title": "Raise wind limit and add knots conversion",
+    "b_title": "Raise wind limit to cover tropical cyclones"
+  },
+  "pair_14": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "parameter renamed, but the new caller passes it positionally",
+    "why": "One PR renames percentile's second parameter from p to percent; the other adds iqr() in the same file calling percentile(values, 75) positionally, so the rename does not matter.",
+    "a_title": "Add interquartile range",
+    "b_title": "Rename percentile argument p to percent"
+  },
+  "pair_15": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "default argument changed",
+    "why": "One PR flips parse_batch's default to strict=True; the other adds parse_text() in the same file calling parse_batch(lines) and promising that malformed lines are skipped -> ParseError.",
+    "a_title": "Add parse_text helper for multi-line strings",
+    "b_title": "Make parse_batch strict by default"
+  },
+  "pair_16": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "callee changed compatibly + new caller",
+    "why": "One PR makes convert() ignore whitespace around unit names; the other adds as_fahrenheit() which calls convert() with clean unit names. Behaviour for the new caller is unchanged.",
+    "a_title": "Ignore whitespace around unit names in convert",
+    "b_title": "Add Fahrenheit display helper"
+  },
+  "pair_17": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "local invariant changed inside the same function (clean merge)",
+    "why": "Both PRs edit summarize(). One sorts the values to add a median; the other adds 'last': values[-1] meaning the most recent reading. Different lines, clean merge, but after it 'last' is the maximum. Both PRs' own tests pass merged.",
+    "a_title": "Add median to summaries",
+    "b_title": "Include the most recent value in summaries"
+  },
+  "pair_18": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "signature changed + new caller uses the old signature",
+    "why": "One PR renames the keyword argument of moving_average from window to size; the other adds spikes() in alerts.py calling moving_average(values, window=window) -> TypeError. Different modules, merged repo suite still green.",
+    "a_title": "Rename moving_average window argument to size",
+    "b_title": "Add spike detection for sudden jumps"
+  },
+  "pair_19": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "method behaviour changed + caller relies on it",
+    "why": "One PR makes ReadingStore.add replace a duplicate and return True; the other adds ingest_report() in the same file counting duplicates through add() returning False. After the merge duplicates are always reported as 0. Merged repo suite still green.",
+    "a_title": "Report duplicates when ingesting",
+    "b_title": "Let a re-sent reading replace the stored one"
+  },
+  "pair_20": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "class made immutable + new code mutates instances",
+    "why": "One PR makes Reading a frozen dataclass; the other adds Sensor.calibrate() in the same file that assigns reading.value -> FrozenInstanceError.",
+    "a_title": "Add per-sensor calibration offset",
+    "b_title": "Make Reading immutable and hashable"
+  },
+  "pair_21": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "exception type changed + caller catches the old one",
+    "why": "One PR makes SensorRegistry.get raise UnknownSensorError (not a KeyError subclass) instead of KeyError; the other adds alert_location() in alerts.py that catches KeyError, so the new exception escapes. Different modules.",
+    "a_title": "Add helper to look up an alert's location",
+    "b_title": "Raise UnknownSensorError for unknown sensor ids"
+  },
+  "pair_22": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "function renamed + new caller uses the old name",
+    "why": "One PR renames SensorRegistry.get to lookup; the other adds format_located() in stats.py calling registry.get(...) -> AttributeError. Different modules, merged repo suite still green.",
+    "a_title": "Show sensor location in formatted readings",
+    "b_title": "Rename SensorRegistry.get to lookup"
+  },
+  "pair_23": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "function renamed + new caller uses the old name",
+    "why": "One PR renames parse_line to parse_reading; the other adds iter_readings() in the same file that still calls parse_line -> NameError when the generator runs. Clean merge.",
+    "a_title": "Rename parse_line to parse_reading",
+    "b_title": "Add lazy reading iterator to parser"
+  },
+  "pair_24": {
+    "breaks": true,
+    "conflict": true,
+    "mechanism": "same lines edited differently (textual conflict)",
+    "why": "Both PRs rewrite the return line of stats.mean (math.fsum vs rounding); git merge reports a conflict inside the same function.",
+    "a_title": "Round mean to hide float noise",
+    "b_title": "Use fsum for a numerically stable mean"
+  },
+  "pair_25": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "shared constant/config changed + other PR relies on the old value",
+    "why": "One PR switches the default wind unit from m/s to km/h; the other adds GaleRule comparing normalize(reading).value with 17.2, a threshold that is only right in m/s. After the merge a 36 km/h breeze counts as a gale. No exception; both PRs' own tests still pass merged.",
+    "a_title": "Store wind speed in km/h",
+    "b_title": "Add gale warning rule"
+  },
+  "pair_26": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "return type changed, but the new caller only uses what both types support",
+    "why": "One PR makes ReadingStore.readings() return a tuple instead of a list; the other adds rate_of_change() which only uses len() and indexing on the result.",
+    "a_title": "Add rate of change helper",
+    "b_title": "Return readings as an immutable tuple"
+  },
+  "pair_27": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "import removed + new code relies on it",
+    "why": "One PR removes the unused 'convert' import from alerts.py; the other adds UnitThresholdRule in alerts.py that uses convert without touching the import line -> NameError when the rule is checked. Clean merge, merged repo suite still green.",
+    "a_title": "Add threshold rule with a custom unit",
+    "b_title": "Remove unused imports"
+  },
+  "pair_28": {
+    "breaks": false,
+    "conflict": false,
+    "mechanism": "signature extended with an optional argument",
+    "why": "One PR adds an optional digits argument to summarize(); the other adds ReadingStore.summary() calling summarize(readings) with one argument, which is still valid.",
+    "a_title": "Allow choosing summary precision",
+    "b_title": "Add summary method to ReadingStore"
+  },
+  "pair_29": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "signature changed + new caller uses the old signature",
+    "why": "One PR adds a required timestamp field to Alert; the other adds silent_sensors() in the same file constructing Alert with the old three arguments -> TypeError.",
+    "a_title": "Alert on registered sensors that sent nothing",
+    "b_title": "Record the reading time on alerts"
+  },
+  "pair_30": {
+    "breaks": true,
+    "conflict": false,
+    "mechanism": "default argument changed",
+    "why": "One PR flips SensorRegistry.find's default to active_only=True; the other adds inventory() in stats.py that calls registry.find() expecting every sensor, so inactive sensors vanish from the totals. Different modules.",
+    "a_title": "List only active sensors by default in find",
+    "b_title": "Add sensor inventory counts"
+  }
+}

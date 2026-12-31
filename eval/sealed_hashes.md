@@ -8,3 +8,4 @@ Source: built by a separate chat that knew only the problem statement,
         not this tool's layers.
 Tool versions frozen before this set existed: layer2-v1 (3c51eac), layer3-v1 (eef8480).
 Will be opened only after every predictor has run on the blind set.
+OPENED: Dec 31, 2026, after 13:44 IST, once every predictor's blind results were pushed (3262969 at 13:20, 0a05dd7 at 13:43). Hash re-checked before opening: unchanged. verify.py: 30/30 pairs match the answer key (20 breaking, 10 safe). Contents are in eval/blind_sealed/.
