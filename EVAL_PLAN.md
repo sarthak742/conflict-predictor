@@ -215,3 +215,19 @@ not moved.
    223 of the 440 pairs the older PR had already been merged into Django before the newer one was
    written. The benchmark replays them as if they were side by side, and so do I. The false-alarm
    rate is for that replay, not for PRs that really were open together.
+
+**Dec 31, 2026: merge-semantics is tried on 10 STALE-bench pairs only.** Written after a timing
+trial of the first three pairs in file order (the first two were stopped at the 5-minute limit, the
+third was still running), and before the other seven.
+
+1. merge-semantics is run on the first 10 pairs of `instances/django.jsonl`, in file order. They
+   are not hand-picked, and they include the pairs of the timing trial.
+2. The other 430 pairs are "not run". They are not counted as errored.
+3. In the results, merge-semantics gets no false-alarm rate on this set. It gets one line:
+   "errored (time limit) on N of 10 tried, 430 not run, on this machine".
+4. Why: at 5 minutes a pair, all 440 would take about 37 hours and the 173-pair sample of section
+   3.1 about 14 hours, for an outcome the trial already shows. The limit is the same for every
+   predictor and covers only the tool's own call, not my adapter. This finding is narrow: the tool
+   did not finish in 5 minutes on Django in my setup. On the two smaller sets it ran in seconds.
+5. Not scored: one of the 10 pairs is also run once with no limit, stopped after 60 minutes, to
+   see whether the tool is slow or does not finish. The outcome is added below when it is known.
