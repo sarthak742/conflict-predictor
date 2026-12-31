@@ -38,17 +38,43 @@ def tool_commit(tool):
     return done.stdout.strip()
 
 
+def stop_tree(proc):
+    """Stop a process and every process it started, then give up on its pipes after 10 seconds."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+    else:
+        import signal
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    try:
+        proc.communicate(timeout=10)
+    except Exception:
+        for pipe in (proc.stdout, proc.stderr):
+            try:
+                pipe.close()
+            except Exception:
+                pass
+
+
 def run_tool(tool, repo):
     """Return (verdict, findings, seconds, error). verdict: 'findings', 'no findings' or 'errored'."""
     start = time.perf_counter()
     command = [sys.executable, "-m", "merge_semantics", "check", "--repo", repo,
                "--branch-a", "patch_1", "--branch-b", "patch_2",
                "--format", "json", "--fail-on", "never"]
+    # Popen, not subprocess.run: on a timeout the WHOLE process tree is stopped (the tool starts
+    # git processes of its own), and the runner never waits on it for more than a few seconds.
+    extra = {} if os.name == "nt" else {"start_new_session": True}
+    proc = subprocess.Popen(command, cwd=tool, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, encoding="utf-8", **extra)
     try:
-        done = subprocess.run(command, cwd=tool, capture_output=True, text=True,
-                              encoding="utf-8", timeout=TIME_LIMIT)
+        out, err = proc.communicate(timeout=TIME_LIMIT)
     except subprocess.TimeoutExpired:
+        stop_tree(proc)
         return "errored", [], time.perf_counter() - start, "time limit: more than %d seconds" % TIME_LIMIT
+    done = subprocess.CompletedProcess(command, proc.returncode, out, err)
     seconds = time.perf_counter() - start
     if done.returncode != 0:
         lines = (done.stderr or done.stdout).strip().splitlines()
