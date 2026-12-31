@@ -1,0 +1,121 @@
+set,pair_id,task_pair,kind,client,repeat,their_label,their_failure_kind,apply,predictor,verdict,layers,n_reasons,seconds,error,reasons
+blind,pair_01,,,,,,,plain,layer1,safe,,0,0.12,,[]
+blind,pair_01,,,,,,,plain,layer1n2,safe,,0,0.22,,[]
+blind,pair_01,,,,,,,plain,layer1n2n3,conflict,3,1,0.39,,"[{""layer"": 3, ""file"": ""stationkit/store.py"", ""detail"": ""ReadingStore.add_many"", ""changed_by"": 2}]"
+blind,pair_01,,,,,,,plain,merge_tree,clean,,0,0.15,,[]
+blind,pair_02,,,,,,,plain,layer1,conflict,1,2,0.10,,"[{""layer"": 1, ""file"": ""stationkit/config.py"", ""detail"": [[16, 16], [16, 16]]}, {""layer"": 1, ""file"": ""tests/test_units.py"", ""detail"": [[41, 41], [39, 40]]}]"
+blind,pair_02,,,,,,,plain,layer1n2,conflict,1;2,3,0.22,,"[{""layer"": 1, ""file"": ""stationkit/config.py"", ""detail"": [[16, 16], [16, 16]]}, {""layer"": 1, ""file"": ""tests/test_units.py"", ""detail"": [[41, 41], [39, 40]]}, {""layer"": 2, ""file"": ""tests/test_units.py"", ""detail"": ""test_in_range_bounds_are_inclusive""}]"
+blind,pair_02,,,,,,,plain,layer1n2n3,conflict,1;2,3,0.49,,"[{""layer"": 1, ""file"": ""stationkit/config.py"", ""detail"": [[16, 16], [16, 16]]}, {""layer"": 1, ""file"": ""tests/test_units.py"", ""detail"": [[41, 41], [39, 40]]}, {""layer"": 2, ""file"": ""tests/test_units.py"", ""detail"": ""test_in_range_bounds_are_inclusive""}]"
+blind,pair_02,,,,,,,plain,merge_tree,conflict,,0,0.14,,[]
+blind,pair_03,,,,,,,plain,layer1,safe,,0,0.11,,[]
+blind,pair_03,,,,,,,plain,layer1n2,safe,,0,0.08,,[]
+blind,pair_03,,,,,,,plain,layer1n2n3,conflict,3,1,0.30,,"[{""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""completeness"", ""changed_by"": 1}]"
+blind,pair_03,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_04,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_04,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_04,,,,,,,plain,layer1n2n3,safe,,0,0.30,,[]
+blind,pair_04,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_05,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_05,,,,,,,plain,layer1n2,safe,,0,0.16,,[]
+blind,pair_05,,,,,,,plain,layer1n2n3,conflict,3,1,0.43,,"[{""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""group_by_sensor"", ""changed_by"": 1}]"
+blind,pair_05,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_06,,,,,,,plain,layer1,safe,,0,0.09,,[]
+blind,pair_06,,,,,,,plain,layer1n2,safe,,0,0.15,,[]
+blind,pair_06,,,,,,,plain,layer1n2n3,safe,,0,0.54,,[]
+blind,pair_06,,,,,,,plain,merge_tree,clean,,0,0.15,,[]
+blind,pair_07,,,,,,,plain,layer1,safe,,0,0.09,,[]
+blind,pair_07,,,,,,,plain,layer1n2,safe,,0,0.16,,[]
+blind,pair_07,,,,,,,plain,layer1n2n3,conflict,3,1,0.50,,"[{""layer"": 3, ""file"": ""stationkit/units.py"", ""detail"": ""convert"", ""changed_by"": 2}]"
+blind,pair_07,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_08,,,,,,,plain,layer1,safe,,0,0.09,,[]
+blind,pair_08,,,,,,,plain,layer1n2,safe,,0,0.16,,[]
+blind,pair_08,,,,,,,plain,layer1n2n3,safe,,0,0.36,,[]
+blind,pair_08,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_09,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_09,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_09,,,,,,,plain,layer1n2n3,conflict,3,1,0.28,,"[{""layer"": 3, ""file"": ""stationkit/store.py"", ""detail"": ""ReadingStore.readings"", ""changed_by"": 1}]"
+blind,pair_09,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_10,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_10,,,,,,,plain,layer1n2,safe,,0,0.15,,[]
+blind,pair_10,,,,,,,plain,layer1n2n3,conflict,3,1,0.42,,"[{""layer"": 3, ""file"": ""stationkit/parser.py"", ""detail"": ""parse_timestamp"", ""changed_by"": 2}]"
+blind,pair_10,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_11,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_11,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_11,,,,,,,plain,layer1n2n3,conflict,3,1,0.35,,"[{""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""summarize"", ""changed_by"": 1}]"
+blind,pair_11,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_12,,,,,,,plain,layer1,safe,,0,0.11,,[]
+blind,pair_12,,,,,,,plain,layer1n2,safe,,0,0.15,,[]
+blind,pair_12,,,,,,,plain,layer1n2n3,conflict,3,1,0.42,,"[{""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""format_reading"", ""changed_by"": 1}]"
+blind,pair_12,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_13,,,,,,,plain,layer1,same edit,1,1,0.09,,"[{""layer"": 1, ""file"": ""stationkit/config.py"", ""detail"": [[17, 17], [17, 17]]}]"
+blind,pair_13,,,,,,,plain,layer1n2,same edit,1,1,0.08,,"[{""layer"": 1, ""file"": ""stationkit/config.py"", ""detail"": [[17, 17], [17, 17]]}]"
+blind,pair_13,,,,,,,plain,layer1n2n3,same edit,1,1,0.08,,"[{""layer"": 1, ""file"": ""stationkit/config.py"", ""detail"": [[17, 17], [17, 17]]}]"
+blind,pair_13,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_14,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_14,,,,,,,plain,layer1n2,safe,,0,0.15,,[]
+blind,pair_14,,,,,,,plain,layer1n2n3,conflict,3,1,0.36,,"[{""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""percentile"", ""changed_by"": 2}]"
+blind,pair_14,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_15,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_15,,,,,,,plain,layer1n2,conflict,2,1,0.15,,"[{""layer"": 2, ""file"": ""stationkit/parser.py"", ""detail"": ""parse_batch""}]"
+blind,pair_15,,,,,,,plain,layer1n2n3,conflict,2;3,3,0.44,,"[{""layer"": 2, ""file"": ""stationkit/parser.py"", ""detail"": ""parse_batch""}, {""layer"": 3, ""file"": ""stationkit/parser.py"", ""detail"": ""parse_batch"", ""changed_by"": 1}, {""layer"": 3, ""file"": ""stationkit/parser.py"", ""detail"": ""parse_batch"", ""changed_by"": 2}]"
+blind,pair_15,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_16,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_16,,,,,,,plain,layer1n2,safe,,0,0.15,,[]
+blind,pair_16,,,,,,,plain,layer1n2n3,conflict,3,1,0.45,,"[{""layer"": 3, ""file"": ""stationkit/units.py"", ""detail"": ""convert"", ""changed_by"": 1}]"
+blind,pair_16,,,,,,,plain,merge_tree,clean,,0,0.23,,[]
+blind,pair_17,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_17,,,,,,,plain,layer1n2,conflict,2,1,0.16,,"[{""layer"": 2, ""file"": ""stationkit/stats.py"", ""detail"": ""summarize""}]"
+blind,pair_17,,,,,,,plain,layer1n2n3,conflict,2;3,3,0.43,,"[{""layer"": 2, ""file"": ""stationkit/stats.py"", ""detail"": ""summarize""}, {""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""summarize"", ""changed_by"": 1}, {""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""summarize"", ""changed_by"": 2}]"
+blind,pair_17,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_18,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_18,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_18,,,,,,,plain,layer1n2n3,conflict,3,1,0.30,,"[{""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""moving_average"", ""changed_by"": 1}]"
+blind,pair_18,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_19,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_19,,,,,,,plain,layer1n2,safe,,0,0.17,,[]
+blind,pair_19,,,,,,,plain,layer1n2n3,conflict,3,2,0.37,,"[{""layer"": 3, ""file"": ""stationkit/store.py"", ""detail"": ""ingest"", ""changed_by"": 1}, {""layer"": 3, ""file"": ""stationkit/store.py"", ""detail"": ""ReadingStore.add"", ""changed_by"": 2}]"
+blind,pair_19,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_20,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_20,,,,,,,plain,layer1n2,safe,,0,0.16,,[]
+blind,pair_20,,,,,,,plain,layer1n2n3,safe,,0,0.43,,[]
+blind,pair_20,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_21,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_21,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_21,,,,,,,plain,layer1n2n3,conflict,3,1,0.44,,"[{""layer"": 3, ""file"": ""stationkit/models.py"", ""detail"": ""SensorRegistry.get"", ""changed_by"": 2}]"
+blind,pair_21,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_22,,,,,,,plain,layer1,safe,,0,0.12,,[]
+blind,pair_22,,,,,,,plain,layer1n2,safe,,0,0.12,,[]
+blind,pair_22,,,,,,,plain,layer1n2n3,conflict,3,1,0.37,,"[{""layer"": 3, ""file"": ""stationkit/models.py"", ""detail"": ""SensorRegistry.get"", ""changed_by"": 2}]"
+blind,pair_22,,,,,,,plain,merge_tree,clean,,0,0.15,,[]
+blind,pair_23,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_23,,,,,,,plain,layer1n2,conflict,2,1,0.16,,"[{""layer"": 2, ""file"": ""stationkit/parser.py"", ""detail"": ""parse_batch""}]"
+blind,pair_23,,,,,,,plain,layer1n2n3,conflict,2;3,2,0.44,,"[{""layer"": 2, ""file"": ""stationkit/parser.py"", ""detail"": ""parse_batch""}, {""layer"": 3, ""file"": ""stationkit/parser.py"", ""detail"": ""parse_line"", ""changed_by"": 1}]"
+blind,pair_23,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_24,,,,,,,plain,layer1,conflict,1,1,0.09,,"[{""layer"": 1, ""file"": ""stationkit/stats.py"", ""detail"": [[12, 12], [12, 12]]}]"
+blind,pair_24,,,,,,,plain,layer1n2,conflict,1;2,2,0.16,,"[{""layer"": 1, ""file"": ""stationkit/stats.py"", ""detail"": [[12, 12], [12, 12]]}, {""layer"": 2, ""file"": ""stationkit/stats.py"", ""detail"": ""mean""}]"
+blind,pair_24,,,,,,,plain,layer1n2n3,conflict,1;2;3,4,0.43,,"[{""layer"": 1, ""file"": ""stationkit/stats.py"", ""detail"": [[12, 12], [12, 12]]}, {""layer"": 2, ""file"": ""stationkit/stats.py"", ""detail"": ""mean""}, {""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""mean"", ""changed_by"": 1}, {""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""mean"", ""changed_by"": 2}]"
+blind,pair_24,,,,,,,plain,merge_tree,conflict,,0,0.14,,[]
+blind,pair_25,,,,,,,plain,layer1,safe,,0,0.09,,[]
+blind,pair_25,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_25,,,,,,,plain,layer1n2n3,safe,,0,0.37,,[]
+blind,pair_25,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_26,,,,,,,plain,layer1,safe,,0,0.09,,[]
+blind,pair_26,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_26,,,,,,,plain,layer1n2n3,conflict,3,1,0.37,,"[{""layer"": 3, ""file"": ""stationkit/store.py"", ""detail"": ""ReadingStore.readings"", ""changed_by"": 2}]"
+blind,pair_26,,,,,,,plain,merge_tree,clean,,0,0.17,,[]
+blind,pair_27,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_27,,,,,,,plain,layer1n2,safe,,0,0.15,,[]
+blind,pair_27,,,,,,,plain,layer1n2n3,safe,,0,0.36,,[]
+blind,pair_27,,,,,,,plain,merge_tree,clean,,0,0.15,,[]
+blind,pair_28,,,,,,,plain,layer1,safe,,0,0.10,,[]
+blind,pair_28,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_28,,,,,,,plain,layer1n2n3,conflict,3,1,0.37,,"[{""layer"": 3, ""file"": ""stationkit/stats.py"", ""detail"": ""summarize"", ""changed_by"": 1}]"
+blind,pair_28,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
+blind,pair_29,,,,,,,plain,layer1,safe,,0,0.11,,[]
+blind,pair_29,,,,,,,plain,layer1n2,safe,,0,0.15,,[]
+blind,pair_29,,,,,,,plain,layer1n2n3,safe,,0,0.43,,[]
+blind,pair_29,,,,,,,plain,merge_tree,clean,,0,0.14,,[]
+blind,pair_30,,,,,,,plain,layer1,safe,,0,0.09,,[]
+blind,pair_30,,,,,,,plain,layer1n2,safe,,0,0.09,,[]
+blind,pair_30,,,,,,,plain,layer1n2n3,conflict,3,1,0.37,,"[{""layer"": 3, ""file"": ""stationkit/models.py"", ""detail"": ""SensorRegistry.find"", ""changed_by"": 1}]"
+blind,pair_30,,,,,,,plain,merge_tree,clean,,0,0.13,,[]
