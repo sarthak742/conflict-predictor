@@ -13,6 +13,8 @@ import argparse
 import csv
 import json
 import os
+import shutil
+import stat
 import subprocess
 import tempfile
 import time
@@ -33,14 +35,34 @@ def git(folder, *args):
     subprocess.run(["git", *args], cwd=folder, check=True, capture_output=True)
 
 
+def remove_folder(path):
+    """Delete a folder, including git's read-only files on Windows."""
+    def make_writable(function, name, _error):
+        os.chmod(name, stat.S_IWRITE)
+        function(name)
+    if os.path.isdir(path):
+        shutil.rmtree(path, onerror=make_writable)
+
+
 def prepare(case, work):
-    """Clone the project (once) and label the three commits. Returns the repo folder."""
+    """Clone the project (once) and label the three commits. Returns the repo folder.
+    The clone goes into a ".partial" folder first and is renamed only when it is complete,
+    so a download that breaks half way never leaves a folder that looks finished."""
     folder = work + "/" + case["name"]
     if not os.path.isdir(folder + "/.git"):
         os.makedirs(work, exist_ok=True)
-        print("cloning %s" % case["upstream"])
-        subprocess.run(["git", "clone", "--quiet", "--no-checkout", "-c", "core.autocrlf=false",
-                        case["upstream"], folder], check=True)
+        remove_folder(folder)
+        partial = folder + ".partial"
+        for attempt in range(1, 4):
+            remove_folder(partial)
+            print("cloning %s (try %d of 3)" % (case["upstream"], attempt))
+            done = subprocess.run(["git", "clone", "--quiet", "--no-checkout", "-c",
+                                   "core.autocrlf=false", case["upstream"], partial])
+            if done.returncode == 0:
+                break
+        else:
+            raise RuntimeError("git clone failed three times")
+        os.rename(partial, folder)
     if case["fetch"]:
         git(folder, "fetch", "--quiet", "origin", *case["fetch"])
     git(folder, "update-ref", "refs/remotes/origin/evalbase", case["base"])
