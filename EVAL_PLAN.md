@@ -254,3 +254,17 @@ third was still running), and before the other seven.
   - Foremerge setup A: run again by the task chat on its own Linux machine, where output is read
     as UTF-8. `results/checks/merge_semantics_foremerge_a_utf8_linux.csv`: 0 of 96 runs differ.
     This file was not produced on my machine.
+
+**Jan 1, 2027: the three real cases. Written before they are run.**
+
+- Name: from now on section 3.4's cases are called "the three real cases" (daimon, KISS,
+  elastic), after the projects where the breaks happened. The source and predictions 6 and 7
+  are unchanged. The source is credited in `eval/real_cases.json`: the MergeGuard project
+  collected them and pinned the commits.
+- Setup: each case is two real pull requests that exist as commits, so no patch is applied and
+  the adapter is not used. The base is the pinned merge-base; each PR is its pinned head commit.
+  Every predictor is called as in the other runs, with the same 5-minute limit, by
+  `run_cases.py` (AI-assisted plumbing). Results go to `results/case_studies.csv`.
+- Licences: daimon is MIT and KISS is CC0-1.0. The elastic project is under the Elastic
+  License 2.0. None of their files is copied into this repository; the projects are cloned
+  locally and only verdicts are published.

@@ -1,0 +1,36 @@
+{
+  "_about": "Three real semantic conflicts in public Python projects: two pull requests that each passed their own tests, merged with no textual conflict, and broke the main branch. Case studies, never a rate.",
+  "_source": "Collected and pinned to exact commits by the MergeGuard project, docs/HALL_OF_FAME.md and demo/replay.py, at commit 2ec51cd (MIT licence): https://github.com/christopherwang0129SE/mergeguard. Only the repository addresses and commit ids below are taken from it. No file of the three projects is copied into this repository; they are cloned locally and only verdicts are published.",
+  "cases": [
+    {
+      "name": "daimon",
+      "upstream": "https://github.com/pymc-labs/daimon.git",
+      "pr_a": 14, "pr_b": 17,
+      "what_broke": "PR 14 added two required fields to the pydantic class PurgePreview; PR 17 added a test that builds a PurgePreview the old way",
+      "base": "1933b2444b2d6e8ec1ee739d0d0109571d27406e",
+      "head_a": "1c4f61047aaff750c70b358209a3196715f42c0f",
+      "head_b": "7175c4d315ef8033d15afc8206249a1bd18991c4",
+      "fetch": []
+    },
+    {
+      "name": "kiss",
+      "upstream": "https://github.com/ThinkersJournal/KISS.git",
+      "pr_a": 311, "pr_b": 315,
+      "what_broke": "PR 315 changed read_floor() to return a tuple; PR 311 added a caller that still treats the result as a dict",
+      "base": "9174f952664ef1ea79220a84de8927efe0d1c8de",
+      "head_a": "fc97ccc39e9bb35806e1dc3df3d1790ef9a5549a",
+      "head_b": "bef61e271b1801699b55175b5cc2c4ce1eed309b",
+      "fetch": ["+refs/pull/311/head:refs/replay/pr-311", "+refs/pull/315/head:refs/replay/pr-315"]
+    },
+    {
+      "name": "elastic",
+      "upstream": "https://github.com/elastic/observability-migration-platform.git",
+      "pr_a": 381, "pr_b": 383,
+      "what_broke": "PR 381 made a query gain a third stage; PR 383 added a test that unpacks exactly two",
+      "base": "c0bd6523f4e722242c2334499856a7e542c91e24",
+      "head_a": "d45451c755f12b9aabd7a8848fc75116802e416f",
+      "head_b": "c940de30ca79bf18ef3f281644420df6dc53f75d",
+      "fetch": []
+    }
+  ]
+}
